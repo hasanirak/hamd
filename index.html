@@ -3,10 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>المنظومة الانتخابية المؤسسية المتكاملة | تطوير حسن داود</title>
+    <title>المنظومة الانتخابية الذكية | الجيل الجديد</title>
     
     <!-- Google Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&family=Alexandria:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
     
     <!-- FontAwesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -22,18 +22,47 @@
 
     <script>
         tailwind.config = {
-            darkMode: 'class',
             theme: {
                 extend: {
                     fontFamily: { 
                         sans: ['Tajawal', 'sans-serif'],
-                        heading: ['Cairo', 'sans-serif']
+                        display: ['Alexandria', 'sans-serif']
                     },
                     colors: {
-                        enterprise: {
-                            50: '#f5f3ff', 100: '#ede9fe', 200: '#ddd6fe', 300: '#c4b5fd', 
-                            400: '#a78bfa', 500: '#8b5cf6', 600: '#7c3aed', 700: '#6d28d9', 
-                            800: '#5b21b6', 900: '#4c1d95', 950: '#2e1065', 960: '#1e0a45'
+                        brand: {
+                            50: '#f0fdfa', 100: '#ccfbf1', 200: '#99f6e4', 300: '#5eead4', 
+                            400: '#2dd4bf', 500: '#14b8a6', 600: '#0d9488', 700: '#0f766e', 
+                            800: '#115e59', 900: '#134e4a', 950: '#042f2e'
+                        },
+                        accent: {
+                            500: '#6366f1', // Indigo
+                            600: '#4f46e5',
+                        },
+                        surface: '#f8fafc'
+                    },
+                    boxShadow: {
+                        'soft': '0 10px 40px -10px rgba(0,0,0,0.05)',
+                        'glow': '0 0 20px rgba(20, 184, 166, 0.3)',
+                    },
+                    animation: {
+                        'blob': 'blob 7s infinite',
+                        'fade-in': 'fadeIn 0.5s ease-out forwards',
+                        'slide-up': 'slideUp 0.4s ease-out forwards',
+                    },
+                    keyframes: {
+                        blob: {
+                            '0%': { transform: 'translate(0px, 0px) scale(1)' },
+                            '33%': { transform: 'translate(30px, -50px) scale(1.1)' },
+                            '66%': { transform: 'translate(-20px, 20px) scale(0.9)' },
+                            '100%': { transform: 'translate(0px, 0px) scale(1)' }
+                        },
+                        fadeIn: {
+                            '0%': { opacity: '0' },
+                            '100%': { opacity: '1' }
+                        },
+                        slideUp: {
+                            '0%': { opacity: '0', transform: 'translateY(20px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' }
                         }
                     }
                 }
@@ -42,35 +71,58 @@
     </script>
 
     <style>
-        body { background-color: #f1f5f9; font-family: 'Tajawal', sans-serif; overflow-x: hidden; -webkit-tap-highlight-color: transparent; }
-        
-        .glass-panel {
-            background: rgba(255, 255, 255, 0.98);
-            border: 1px solid rgba(226, 232, 240, 0.9);
-            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+        body { 
+            background-color: #f8fafc; /* surface color */
+            font-family: 'Tajawal', sans-serif; 
+            overflow-x: hidden; 
+            -webkit-tap-highlight-color: transparent; 
         }
         
-        .login-bg {
-            background: linear-gradient(-45deg, #4c1d95, #7c3aed, #1e293b, #0f172a);
-            background-size: 400% 400%;
-            animation: gradientBG 15s ease infinite;
+        /* Glassmorphism Utilities */
+        .glass {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
         }
-        @keyframes gradientBG { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+        
+        .glass-dark {
+            background: rgba(15, 23, 42, 0.7);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
 
-        /* Custom Scrollbar for large tables */
-        .table-container::-webkit-scrollbar { height: 8px; width: 8px; }
-        .table-container::-webkit-scrollbar-track { background: #f8fafc; border-radius: 8px; border: 1px solid #e2e8f0; }
-        .table-container::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 8px; }
-        .table-container::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+        /* Login Background Animation */
+        .login-mesh {
+            background-color: #0f172a;
+            background-image: 
+                radial-gradient(at 0% 0%, hsla(253,16%,7%,1) 0, transparent 50%), 
+                radial-gradient(at 50% 0%, hsla(225,39%,30%,1) 0, transparent 50%), 
+                radial-gradient(at 100% 0%, hsla(339,49%,30%,1) 0, transparent 50%);
+            animation: breathe 10s ease-in-out infinite alternate;
+        }
+        @keyframes breathe {
+            0% { background-position: 0% 0%; }
+            100% { background-position: 100% 100%; }
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
         
-        /* Modals */
+        .table-container::-webkit-scrollbar { height: 8px; }
+        
+        /* Modals & Tabs */
         .modal-overlay {
             opacity: 0; visibility: hidden; transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-            backdrop-filter: blur(8px); background: rgba(15, 23, 42, 0.6);
+            backdrop-filter: blur(8px); background: rgba(15, 23, 42, 0.4);
         }
         .modal-overlay.active { opacity: 1; visibility: visible; }
         .modal-content {
-            transform: scale(0.95) translateY(30px); opacity: 0; transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            transform: scale(0.95) translateY(20px); opacity: 0; transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
         }
         .modal-overlay.active .modal-content { transform: scale(1) translateY(0); opacity: 1; }
         
@@ -79,265 +131,284 @@
             .modal-overlay.active .modal-content { transform: translateY(0); }
         }
 
-        .tab-pane { display: none; opacity: 0; transition: opacity 0.3s ease; }
-        .tab-pane.active { display: block; opacity: 1; animation: fadeIn 0.4s ease forwards; }
-        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        .tab-pane { display: none; }
+        .tab-pane.active { display: block; animation: slideUp 0.4s ease-out forwards; }
 
-        .spinner {
-            border: 3px solid rgba(255, 255, 255, 0.3); border-radius: 50%;
-            border-top-color: #fff; width: 22px; height: 22px; animation: spin 0.8s linear infinite;
+        /* Loading Spinner */
+        .loader {
+            border: 3px solid rgba(255,255,255,0.3); border-radius: 50%;
+            border-top: 3px solid white; width: 20px; height: 20px;
+            animation: spin 1s linear infinite;
         }
-        .spinner-dark { border-top-color: #7c3aed; border-color: rgba(139, 92, 246, 0.2); }
+        .loader-dark { border-color: #e2e8f0; border-top-color: #0d9488; }
         @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+
+        /* Sync indicator pulse */
+        .sync-pulse { animation: pulseSync 2s infinite; }
+        @keyframes pulseSync { 0% { box-shadow: 0 0 0 0 rgba(20, 184, 166, 0.4); } 70% { box-shadow: 0 0 0 6px rgba(20, 184, 166, 0); } 100% { box-shadow: 0 0 0 0 rgba(20, 184, 166, 0); } }
 
         /* Print styles */
         @media print {
             #sidebar, nav.md\:hidden, header, button, .modal-overlay, #toast-container, .no-print, .floating-btn { display: none !important; }
             body, main, #app-wrapper { background: white !important; overflow: visible !important; height: auto !important; width: 100% !important; display: block !important; }
-            .tab-pane { opacity: 1 !important; display: none; }
+            .tab-pane { display: none; }
             .tab-pane.active { display: block !important; }
-            .glass-panel { box-shadow: none !important; border: 1px solid #ccc !important; }
-            
             .print-badge {
-                display: block !important; width: 8.5cm; height: 5.5cm; border: 2px solid #1e293b; border-radius: 12px;
+                display: block !important; width: 8.5cm; height: 5.5cm; border: 2px solid #0f172a; border-radius: 12px;
                 padding: 15px; margin: 20px auto; background: #fff; position: relative; overflow: hidden; page-break-after: always;
             }
-            .print-badge::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 15px; background: #7c3aed; }
+            .print-badge::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 12px; background: #0d9488; }
             .app-content { display: none !important; }
         }
     </style>
 </head>
-<body class="text-slate-800 antialiased flex flex-col md:flex-row h-screen overflow-hidden selection:bg-enterprise-300 selection:text-enterprise-960">
+<body class="text-slate-800 antialiased flex flex-col md:flex-row h-screen overflow-hidden selection:bg-brand-200 selection:text-brand-900">
 
-    <!-- Auth Screen -->
-    <div id="auth-screen" class="fixed inset-0 z-[1000] login-bg flex items-center justify-center p-4">
-        <div class="w-full max-w-lg p-8 md:p-10 rounded-[2.5rem] shadow-2xl border border-white/10 bg-white/10 backdrop-blur-2xl text-center relative overflow-hidden">
-            <div class="absolute top-0 inset-x-0 h-1.5 bg-gradient-to-r from-transparent via-white/50 to-transparent"></div>
+    <div id="auth-screen" class="fixed inset-0 z-[1000] login-mesh flex items-center justify-center p-4 overflow-hidden relative">
+        <!-- Animated Background Elements -->
+        <div class="absolute top-0 -left-4 w-72 h-72 bg-brand-500 rounded-full mix-blend-multiply filter blur-[128px] opacity-40 animate-blob"></div>
+        <div class="absolute top-0 -right-4 w-72 h-72 bg-accent-500 rounded-full mix-blend-multiply filter blur-[128px] opacity-40 animate-blob animation-delay-2000"></div>
+        <div class="absolute -bottom-8 left-20 w-72 h-72 bg-purple-500 rounded-full mix-blend-multiply filter blur-[128px] opacity-40 animate-blob animation-delay-4000"></div>
+
+        <div class="w-full max-w-md glass-dark rounded-[2.5rem] p-10 md:p-12 shadow-2xl relative z-10 border border-white/10 text-center transform transition-all hover:scale-[1.01] duration-500">
             
-            <div class="w-24 h-24 bg-white/20 text-white rounded-3xl flex items-center justify-center text-4xl mx-auto shadow-xl shadow-black/10 mb-6 border border-white/30 backdrop-blur-md">
-                <i class="fas fa-shield-halved"></i>
+            <div class="w-20 h-20 bg-gradient-to-br from-brand-400 to-brand-600 rounded-2xl flex items-center justify-center text-white text-4xl mx-auto shadow-lg shadow-brand-500/30 mb-8 transform -rotate-6 hover:rotate-0 transition-transform duration-300">
+                <i class="fas fa-layer-group"></i>
             </div>
             
-            <h2 class="text-3xl md:text-4xl font-heading font-black text-white drop-shadow-lg tracking-wide">المنظومة المؤسسية</h2>
-            <p class="text-white/80 text-sm md:text-base mt-2 font-medium mb-10">إدارة الانتخابات المركزية</p>
+            <h2 class="text-3xl font-display font-bold text-white tracking-tight mb-2">منظومة الإدارة الذكية</h2>
+            <p class="text-slate-400 text-sm mb-10 font-medium">تسجيل الدخول للوصول إلى لوحة التحكم</p>
 
-            <form onsubmit="handleAuthLogin(event)" class="space-y-6 relative z-10">
-                <div class="relative">
-                    <input type="password" id="auth-pass-input" class="w-full pl-12 pr-6 py-5 rounded-2xl border border-white/20 bg-white/5 focus:bg-white/10 focus:border-white/60 outline-none text-center tracking-widest font-mono text-2xl text-white placeholder-white/30 transition-all shadow-inner" placeholder="كلمة المرور..." required>
-                    <i class="fas fa-lock absolute left-6 top-1/2 -translate-y-1/2 text-white/50 text-xl"></i>
+            <form onsubmit="handleAuthLogin(event)" class="space-y-6">
+                <div class="relative group">
+                    <input type="password" id="auth-pass-input" class="w-full pl-12 pr-6 py-4 rounded-xl border border-slate-600/50 bg-slate-800/50 focus:bg-slate-800 focus:border-brand-400 focus:ring-1 focus:ring-brand-400 outline-none text-center tracking-widest font-mono text-xl text-white placeholder-slate-500 transition-all" placeholder="••••••••" required>
+                    <i class="fas fa-lock absolute left-5 top-1/2 -translate-y-1/2 text-slate-500 group-focus-within:text-brand-400 transition-colors"></i>
                 </div>
-                <button type="submit" class="w-full bg-white text-enterprise-950 hover:bg-slate-50 font-black py-5 rounded-2xl shadow-xl transition-transform active:scale-95 flex items-center justify-center gap-3 text-xl">
-                    تسجيل الدخول <i class="fas fa-arrow-left"></i>
+                <button type="submit" class="w-full bg-white text-slate-900 hover:bg-brand-50 hover:text-brand-700 font-bold py-4 rounded-xl shadow-lg transition-all active:scale-95 flex items-center justify-center gap-3 text-lg group">
+                    دخول للنظام
+                    <i class="fas fa-arrow-left group-hover:-translate-x-1 transition-transform"></i>
                 </button>
             </form>
 
-            <div class="mt-10 pt-6 border-t border-white/10">
-                <p class="text-xs text-white/60 mb-3">تطوير وبرمجة وإشراف عام</p>
-                <div class="inline-flex items-center gap-3 bg-white/10 px-5 py-3 rounded-full border border-white/10 backdrop-blur-sm shadow-sm">
-                    <div class="w-8 h-8 rounded-full bg-white text-enterprise-700 flex items-center justify-center text-sm font-black"><i class="fas fa-code"></i></div>
-                    <span class="font-bold text-white text-base tracking-wide">حسن داود</span>
-                </div>
+            <div class="mt-10 pt-6 border-t border-slate-700/50 flex items-center justify-center gap-2 text-slate-400 text-xs font-medium">
+                <i class="fas fa-shield-alt text-brand-400"></i> نظام مشفر ومحمي
             </div>
         </div>
     </div>
 
-    <!-- Main App -->
     <div id="app-wrapper" class="flex flex-col md:flex-row w-full h-full hidden relative app-content">
         
-        <!-- Premium Dark Sidebar (Desktop) -->
-        <aside id="sidebar" class="hidden md:flex w-72 bg-slate-900 border-l border-slate-800 flex-col h-full shadow-2xl z-40 text-slate-300">
-            <div class="p-8 flex items-center justify-between border-b border-slate-800 bg-slate-950/50">
-                <div class="flex items-center gap-4">
-                    <div class="w-12 h-12 bg-enterprise-600 rounded-2xl flex items-center justify-center text-white shadow-lg shadow-enterprise-600/30">
-                        <i class="fas fa-vote-yea text-2xl"></i>
-                    </div>
-                    <div>
-                        <h2 class="font-heading font-black text-lg text-white leading-tight tracking-wide">المنظومة</h2>
-                        <span class="text-[11px] font-bold text-emerald-400 bg-emerald-400/10 px-2 py-0.5 rounded-full border border-emerald-400/20">نسخة المؤسسات</span>
-                    </div>
+        <!-- Modern Light Sidebar (Desktop) -->
+        <aside id="sidebar" class="hidden md:flex w-72 bg-white border-l border-slate-200 flex-col h-full shadow-soft z-40 relative">
+            <div class="p-6 flex items-center gap-4">
+                <div class="w-12 h-12 bg-gradient-to-br from-brand-500 to-brand-600 rounded-xl flex items-center justify-center text-white shadow-md shadow-brand-500/20">
+                    <i class="fas fa-layer-group text-xl"></i>
+                </div>
+                <div>
+                    <h2 class="font-display font-bold text-lg text-slate-900 leading-tight">المنظومة</h2>
+                    <p class="text-xs font-medium text-slate-500 mt-0.5">الإصدار المؤسسي المتكامل</p>
                 </div>
             </div>
             
-            <nav class="flex-1 overflow-y-auto py-8 px-4 space-y-2">
-                <p class="px-4 text-[11px] font-bold text-slate-500 uppercase tracking-wider mb-3">القوائم التشغيلية</p>
+            <nav class="flex-1 overflow-y-auto py-6 px-4 space-y-1.5">
+                <p class="px-4 text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-2">القوائم الرئيسية</p>
                 
-                <a href="#" onclick="switchTab('dashboard', this)" id="nav-dashboard" class="admin-only nav-item flex items-center px-4 py-3.5 rounded-xl text-slate-400 hover:bg-slate-800 hover:text-white transition-all font-medium active bg-enterprise-600 text-white shadow-md shadow-enterprise-600/20">
-                    <div class="w-8 flex justify-center"><i class="fas fa-chart-pie text-xl"></i></div>
-                    <span class="text-[15px]">لوحة المؤشرات</span>
+                <a href="#" onclick="switchTab('dashboard', this)" id="nav-dashboard" class="admin-only nav-item flex items-center px-4 py-3.5 rounded-xl text-slate-600 hover:bg-slate-50 hover:text-brand-600 transition-all font-medium active bg-brand-50 text-brand-700">
+                    <div class="w-8"><i class="fas fa-chart-pie text-lg"></i></div>
+                    <span class="text-sm font-bold">لوحة القيادة</span>
                 </a>
-                <a href="#" onclick="switchTab('centers', this)" id="nav-centers" class="nav-item flex items-center px-4 py-3.5 rounded-xl text-slate-400 hover:bg-slate-800 hover:text-white transition-all font-medium">
-                    <div class="w-8 flex justify-center"><i class="fas fa-building text-xl"></i></div>
-                    <span class="text-[15px]">مراكز الاقتراع</span>
+                <a href="#" onclick="switchTab('centers', this)" id="nav-centers" class="nav-item flex items-center px-4 py-3.5 rounded-xl text-slate-600 hover:bg-slate-50 hover:text-brand-600 transition-all font-medium">
+                    <div class="w-8"><i class="fas fa-building text-lg"></i></div>
+                    <span class="text-sm font-bold">المراكز الانتخابية</span>
                 </a>
-                <a href="#" onclick="switchTab('voters', this)" class="nav-item flex items-center px-4 py-3.5 rounded-xl text-slate-400 hover:bg-slate-800 hover:text-white transition-all font-medium">
-                    <div class="w-8 flex justify-center"><i class="fas fa-users text-xl"></i></div>
-                    <span class="text-[15px]">سجل الناخبين</span>
+                <a href="#" onclick="switchTab('voters', this)" class="nav-item flex items-center px-4 py-3.5 rounded-xl text-slate-600 hover:bg-slate-50 hover:text-brand-600 transition-all font-medium">
+                    <div class="w-8"><i class="fas fa-users text-lg"></i></div>
+                    <span class="text-sm font-bold">سجل الناخبين</span>
                 </a>
-                <a href="#" onclick="switchTab('markers', this)" class="nav-item flex items-center px-4 py-3.5 rounded-xl text-slate-400 hover:bg-slate-800 hover:text-white transition-all font-medium">
-                    <div class="w-8 flex justify-center"><i class="fas fa-user-tie text-xl"></i></div>
-                    <span class="text-[15px]">إدارة المرتكزات</span>
+                <a href="#" onclick="switchTab('markers', this)" class="nav-item flex items-center px-4 py-3.5 rounded-xl text-slate-600 hover:bg-slate-50 hover:text-brand-600 transition-all font-medium">
+                    <div class="w-8"><i class="fas fa-user-tie text-lg"></i></div>
+                    <span class="text-sm font-bold">إدارة المرتكزات</span>
                 </a>
-                <a href="#" onclick="switchTab('observers', this)" class="nav-item flex items-center px-4 py-3.5 rounded-xl text-slate-400 hover:bg-slate-800 hover:text-white transition-all font-medium">
-                    <div class="w-8 flex justify-center"><i class="fas fa-user-shield text-xl text-rose-400"></i></div>
-                    <span class="text-[15px]">المراقبين الميدانيين</span>
+                <a href="#" onclick="switchTab('observers', this)" class="nav-item flex items-center px-4 py-3.5 rounded-xl text-slate-600 hover:bg-slate-50 hover:text-brand-600 transition-all font-medium">
+                    <div class="w-8"><i class="fas fa-user-shield text-lg"></i></div>
+                    <span class="text-sm font-bold">فريق المراقبة</span>
                 </a>
                 
-                <div class="admin-only my-6 border-t border-slate-800"></div>
-                <p class="admin-only px-4 text-[11px] font-bold text-slate-500 uppercase tracking-wider mb-3">أدوات متقدمة</p>
+                <div class="admin-only my-4 border-t border-slate-100"></div>
+                <p class="admin-only px-4 text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-2 mt-4">أدوات الإدارة</p>
 
-                <a href="#" onclick="switchTab('ai_analytics', this)" class="admin-only nav-item flex items-center px-4 py-3.5 rounded-xl text-slate-400 hover:bg-slate-800 hover:text-white transition-all font-medium">
-                    <div class="w-8 flex justify-center"><i class="fas fa-robot text-xl text-blue-400"></i></div>
-                    <span class="text-[15px]">المحرك الذكي (AI)</span>
+                <a href="#" onclick="switchTab('ai_analytics', this)" class="admin-only nav-item flex items-center px-4 py-3.5 rounded-xl text-slate-600 hover:bg-slate-50 hover:text-accent-600 transition-all font-medium">
+                    <div class="w-8"><i class="fas fa-sparkles text-lg text-accent-500"></i></div>
+                    <span class="text-sm font-bold">المستشار الذكي (AI)</span>
                 </a>
             </nav>
 
-            <div class="p-5 border-t border-slate-800 bg-slate-950 text-white">
-                <div class="flex items-center justify-between">
-                    <div class="flex items-center gap-3">
-                        <div id="user-role-icon" class="w-10 h-10 rounded-full bg-slate-800 border border-slate-700 text-slate-300 flex items-center justify-center font-bold text-sm"><i class="fas fa-user"></i></div>
-                        <div>
-                            <p id="user-role-name" class="text-sm font-bold">جاري التحميل</p>
-                            <p class="text-[10px] text-emerald-400 font-mono mt-0.5"><i class="fas fa-circle text-[8px]"></i> النظام متصل</p>
+            <div class="p-4 m-4 bg-slate-50 rounded-2xl border border-slate-100">
+                <div class="flex items-center gap-3 mb-3">
+                    <div id="user-role-icon" class="w-10 h-10 rounded-full bg-brand-100 text-brand-600 flex items-center justify-center text-sm"><i class="fas fa-user"></i></div>
+                    <div>
+                        <p id="user-role-name" class="text-sm font-bold text-slate-800">جاري التحميل...</p>
+                        <div class="flex items-center gap-1 mt-0.5">
+                            <span class="relative flex h-2 w-2"><span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span><span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span></span>
+                            <p class="text-[10px] text-slate-500 font-medium">متصل ومحدث</p>
                         </div>
                     </div>
-                    <button onclick="lockSystem()" class="text-slate-400 hover:text-rose-400 bg-slate-900 hover:bg-slate-800 border border-slate-800 p-2.5 rounded-xl transition-colors" title="تسجيل الخروج">
-                        <i class="fas fa-power-off text-base"></i>
-                    </button>
                 </div>
+                <button onclick="lockSystem()" class="w-full text-slate-500 hover:text-rose-600 hover:bg-rose-50 bg-white border border-slate-200 py-2 rounded-xl text-xs font-bold transition-colors flex items-center justify-center gap-2">
+                    <i class="fas fa-sign-out-alt"></i> تسجيل خروج
+                </button>
             </div>
         </aside>
 
         <!-- Main Content Area -->
-        <main class="flex-1 flex flex-col h-full relative overflow-hidden pb-24 md:pb-0">
+        <main class="flex-1 flex flex-col h-full relative overflow-hidden pb-20 md:pb-0 bg-surface">
             
-            <header class="bg-white/95 backdrop-blur-md border-b border-slate-200 h-20 md:h-24 flex items-center justify-between px-5 md:px-10 z-30 sticky top-0 shadow-sm">
+            <!-- Sleek Top Header -->
+            <header class="bg-white/80 backdrop-blur-xl border-b border-slate-200 h-20 flex items-center justify-between px-5 md:px-8 z-30 sticky top-0">
                 <div class="flex items-center gap-4">
-                    <div class="md:hidden w-10 h-10 bg-enterprise-600 rounded-xl flex items-center justify-center text-white text-base shadow-md"><i class="fas fa-vote-yea"></i></div>
-                    <h1 id="page-title" class="text-2xl md:text-3xl font-heading font-black text-slate-900 tracking-tight">لوحة المؤشرات</h1>
+                    <div class="md:hidden w-10 h-10 bg-brand-500 rounded-xl flex items-center justify-center text-white text-base shadow-sm"><i class="fas fa-layer-group"></i></div>
+                    <h1 id="page-title" class="text-xl md:text-2xl font-display font-bold text-slate-800">لوحة القيادة</h1>
                 </div>
 
-                <div class="flex items-center gap-2 md:gap-4">
-                    <!-- Google Sheet Button -->
-                    <button onclick="openGoogleSheet()" class="admin-only bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 px-4 md:px-5 py-2.5 rounded-xl font-bold text-sm md:text-base flex items-center gap-2 transition-all active:scale-95 shadow-sm">
-                        <i class="fas fa-file-excel text-lg"></i> <span class="hidden lg:inline">جداول البيانات</span>
-                    </button>
+                <div class="flex items-center gap-2 md:gap-3">
+                    <!-- Status Indicator (Auto Sync) -->
+                    <div id="sync-status" class="hidden md:flex items-center gap-2 px-3 py-1.5 bg-slate-50 border border-slate-200 rounded-full text-xs font-medium text-slate-500 mr-2">
+                        <i class="fas fa-cloud text-brand-500"></i> <span id="last-sync-time">محدث</span>
+                    </div>
 
-                    <!-- Sync Button -->
-                    <button onclick="syncDataFromCloud()" id="btn-cloud-sync" class="admin-only bg-blue-50 text-blue-700 hover:bg-blue-100 border border-blue-200 px-4 md:px-5 py-2.5 rounded-xl font-bold text-sm md:text-base flex items-center gap-2 transition-all active:scale-95 shadow-sm">
-                        <i class="fas fa-sync-alt" id="sync-icon"></i> <span class="hidden sm:inline">جلب السحابة</span>
+                    <!-- Cloud Sync Button -->
+                    <button onclick="syncDataFromCloud()" id="btn-cloud-sync" class="admin-only bg-brand-50 text-brand-700 hover:bg-brand-100 border border-brand-200 px-4 py-2 rounded-xl font-bold text-sm flex items-center gap-2 transition-all active:scale-95 group">
+                        <i class="fas fa-sync-alt group-hover:rotate-180 transition-transform duration-500" id="sync-icon"></i> <span class="hidden sm:inline">جلب البيانات</span>
                     </button>
 
                     <!-- Settings Button -->
-                    <button onclick="toggleSettingsModal()" class="admin-only bg-slate-100 hover:bg-slate-200 text-slate-700 w-11 h-11 md:w-auto md:px-5 md:py-2.5 rounded-xl text-sm md:text-base font-bold flex items-center justify-center gap-2 transition-all active:scale-95 border border-slate-200 shadow-sm">
-                        <i class="fas fa-cog text-slate-500 text-lg"></i> <span class="hidden md:inline">الإعدادات</span>
+                    <button onclick="toggleSettingsModal()" class="admin-only bg-white hover:bg-slate-50 text-slate-600 w-10 h-10 rounded-xl text-sm font-bold flex items-center justify-center transition-all active:scale-95 border border-slate-200 shadow-sm">
+                        <i class="fas fa-sliders-h"></i>
                     </button>
                 </div>
             </header>
 
-            <div class="flex-1 overflow-y-auto p-5 md:p-8 lg:p-10 relative scroll-smooth">
+            <div class="flex-1 overflow-y-auto p-5 md:p-8 relative scroll-smooth">
                 
-                <!-- Dashboard Tab -->
                 <div id="dashboard" class="tab-pane admin-only active">
                     
-                    <!-- Progress Section -->
-                    <div class="glass-panel p-6 md:p-8 rounded-3xl mb-8 flex flex-col md:flex-row items-center justify-between gap-6 border-l-4 border-l-enterprise-500">
-                        <div class="w-full md:w-1/3">
-                            <h3 class="font-bold text-slate-800 text-lg md:text-xl mb-1">تغطية المراكز الانتخابية</h3>
-                            <p class="text-sm text-slate-500">مؤشر التقدم العام لإدخال البيانات</p>
+                    <!-- Progress Section (Redesigned) -->
+                    <div class="bg-white p-6 md:p-8 rounded-2xl shadow-soft border border-slate-100 mb-6 flex flex-col md:flex-row items-center gap-6">
+                        <div class="w-full md:w-auto md:min-w-[200px]">
+                            <h3 class="font-display font-bold text-slate-800 text-lg mb-1">نسبة الإنجاز الكلية</h3>
+                            <p class="text-xs text-slate-500 font-medium">تغطية المراكز الانتخابية المستهدفة</p>
                         </div>
                         <div class="w-full flex-1">
-                            <div class="h-4 md:h-5 w-full bg-slate-100 rounded-full overflow-hidden border border-slate-200/50 shadow-inner">
-                                <div id="progress-bar-fill" class="h-full bg-gradient-to-r from-enterprise-400 to-enterprise-600 transition-all duration-1000 relative" style="width: 0%">
-                                    <div class="absolute inset-0 bg-white/20 w-full h-full" style="background-image: linear-gradient(45deg,rgba(255,255,255,.15) 25%,transparent 25%,transparent 50%,rgba(255,255,255,.15) 50%,rgba(255,255,255,.15) 75%,transparent 75%,transparent); background-size: 1rem 1rem;"></div>
-                                </div>
+                            <div class="flex justify-between mb-2 text-sm font-bold">
+                                <span class="text-brand-600" id="progress-text-percent">0%</span>
+                                <span class="text-slate-400" id="progress-text-target">الهدف</span>
                             </div>
-                            <div class="flex justify-between mt-2.5 text-xs md:text-sm font-bold text-slate-600">
-                                <span id="progress-text-1">0 مغطى</span>
-                                <span id="progress-text-2">الهدف: 100%</span>
+                            <div class="h-3 w-full bg-slate-100 rounded-full overflow-hidden">
+                                <div id="progress-bar-fill" class="h-full bg-brand-500 transition-all duration-1000 ease-out relative" style="width: 0%"></div>
                             </div>
                         </div>
                     </div>
 
-                    <!-- Main Stats Cards -->
-                    <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 md:gap-8 mb-10">
-                        <div class="glass-panel rounded-3xl p-6 md:p-8 border-t-4 border-t-enterprise-500 relative overflow-hidden group hover:-translate-y-1 transition-transform">
-                            <div class="absolute -left-4 -bottom-4 opacity-[0.03] group-hover:opacity-[0.08] transition-opacity"><i class="fas fa-building text-8xl md:text-9xl"></i></div>
-                            <h3 class="text-slate-500 font-bold text-sm md:text-base mb-3 relative z-10">المراكز</h3>
-                            <div class="flex justify-between items-end relative z-10">
-                                <h2 id="stat-centers" class="text-4xl md:text-5xl font-heading font-black text-slate-900">0</h2>
-                                <div class="w-12 h-12 md:w-14 md:h-14 rounded-2xl bg-enterprise-50 text-enterprise-600 flex items-center justify-center text-xl md:text-2xl shadow-sm border border-enterprise-100"><i class="fas fa-building"></i></div>
+                    <!-- Bento Grid Stats -->
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6 mb-8">
+                        <div class="bg-white rounded-2xl p-6 border border-slate-100 shadow-sm hover:shadow-md transition-shadow relative overflow-hidden group">
+                            <div class="absolute -right-4 -top-4 w-20 h-20 bg-blue-50 rounded-full opacity-50 group-hover:scale-150 transition-transform duration-500"></div>
+                            <div class="relative z-10 flex flex-col gap-4">
+                                <div class="w-10 h-10 rounded-xl bg-blue-100 text-blue-600 flex items-center justify-center text-lg"><i class="fas fa-building"></i></div>
+                                <div>
+                                    <h2 id="stat-centers" class="text-3xl font-display font-black text-slate-800">0</h2>
+                                    <h3 class="text-slate-500 font-medium text-xs mt-1">مركز اقتراع</h3>
+                                </div>
                             </div>
                         </div>
-                        <div class="glass-panel rounded-3xl p-6 md:p-8 border-t-4 border-t-emerald-500 relative overflow-hidden group hover:-translate-y-1 transition-transform">
-                            <div class="absolute -left-4 -bottom-4 opacity-[0.03] group-hover:opacity-[0.08] transition-opacity"><i class="fas fa-users text-8xl md:text-9xl"></i></div>
-                            <h3 class="text-slate-500 font-bold text-sm md:text-base mb-3 relative z-10">الناخبون</h3>
-                            <div class="flex justify-between items-end relative z-10">
-                                <h2 id="stat-voters" class="text-4xl md:text-5xl font-heading font-black text-slate-900">0</h2>
-                                <div class="w-12 h-12 md:w-14 md:h-14 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-xl md:text-2xl shadow-sm border border-emerald-100"><i class="fas fa-users"></i></div>
+                        <div class="bg-white rounded-2xl p-6 border border-slate-100 shadow-sm hover:shadow-md transition-shadow relative overflow-hidden group">
+                            <div class="absolute -right-4 -top-4 w-20 h-20 bg-emerald-50 rounded-full opacity-50 group-hover:scale-150 transition-transform duration-500"></div>
+                            <div class="relative z-10 flex flex-col gap-4">
+                                <div class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-600 flex items-center justify-center text-lg"><i class="fas fa-users"></i></div>
+                                <div>
+                                    <h2 id="stat-voters" class="text-3xl font-display font-black text-slate-800">0</h2>
+                                    <h3 class="text-slate-500 font-medium text-xs mt-1">إجمالي الناخبين</h3>
+                                </div>
                             </div>
                         </div>
-                        <div class="glass-panel rounded-3xl p-6 md:p-8 border-t-4 border-t-purple-500 relative overflow-hidden group hover:-translate-y-1 transition-transform">
-                            <div class="absolute -left-4 -bottom-4 opacity-[0.03] group-hover:opacity-[0.08] transition-opacity"><i class="fas fa-user-tie text-8xl md:text-9xl"></i></div>
-                            <h3 class="text-slate-500 font-bold text-sm md:text-base mb-3 relative z-10">المرتكزات</h3>
-                            <div class="flex justify-between items-end relative z-10">
-                                <h2 id="stat-markers" class="text-4xl md:text-5xl font-heading font-black text-slate-900">0</h2>
-                                <div class="w-12 h-12 md:w-14 md:h-14 rounded-2xl bg-purple-50 text-purple-600 flex items-center justify-center text-xl md:text-2xl shadow-sm border border-purple-100"><i class="fas fa-user-tie"></i></div>
+                        <div class="bg-white rounded-2xl p-6 border border-slate-100 shadow-sm hover:shadow-md transition-shadow relative overflow-hidden group">
+                            <div class="absolute -right-4 -top-4 w-20 h-20 bg-purple-50 rounded-full opacity-50 group-hover:scale-150 transition-transform duration-500"></div>
+                            <div class="relative z-10 flex flex-col gap-4">
+                                <div class="w-10 h-10 rounded-xl bg-purple-100 text-purple-600 flex items-center justify-center text-lg"><i class="fas fa-user-tie"></i></div>
+                                <div>
+                                    <h2 id="stat-markers" class="text-3xl font-display font-black text-slate-800">0</h2>
+                                    <h3 class="text-slate-500 font-medium text-xs mt-1">مرتكز ميداني</h3>
+                                </div>
                             </div>
                         </div>
-                        <div class="glass-panel rounded-3xl p-6 md:p-8 border-t-4 border-t-rose-500 relative overflow-hidden group hover:-translate-y-1 transition-transform">
-                            <div class="absolute -left-4 -bottom-4 opacity-[0.03] group-hover:opacity-[0.08] transition-opacity"><i class="fas fa-user-shield text-8xl md:text-9xl"></i></div>
-                            <h3 class="text-slate-500 font-bold text-sm md:text-base mb-3 relative z-10">المراقبين</h3>
-                            <div class="flex justify-between items-end relative z-10">
-                                <h2 id="stat-observers" class="text-4xl md:text-5xl font-heading font-black text-slate-900">0</h2>
-                                <div class="w-12 h-12 md:w-14 md:h-14 rounded-2xl bg-rose-50 text-rose-600 flex items-center justify-center text-xl md:text-2xl shadow-sm border border-rose-100"><i class="fas fa-user-shield"></i></div>
+                        <div class="bg-white rounded-2xl p-6 border border-slate-100 shadow-sm hover:shadow-md transition-shadow relative overflow-hidden group">
+                            <div class="absolute -right-4 -top-4 w-20 h-20 bg-rose-50 rounded-full opacity-50 group-hover:scale-150 transition-transform duration-500"></div>
+                            <div class="relative z-10 flex flex-col gap-4">
+                                <div class="w-10 h-10 rounded-xl bg-rose-100 text-rose-600 flex items-center justify-center text-lg"><i class="fas fa-shield-alt"></i></div>
+                                <div>
+                                    <h2 id="stat-observers" class="text-3xl font-display font-black text-slate-800">0</h2>
+                                    <h3 class="text-slate-500 font-medium text-xs mt-1">مراقب كيان</h3>
+                                </div>
                             </div>
                         </div>
                     </div>
 
                     <!-- Charts Area -->
-                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 md:gap-8">
-                        <div class="glass-panel rounded-3xl p-6 md:p-8">
-                            <h3 class="font-heading font-bold text-slate-900 text-lg md:text-xl mb-6">توزيع الناخبين جغرافياً</h3>
-                            <div class="h-64 md:h-80 w-full"><canvas id="chartVotersByCenter"></canvas></div>
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                        <div class="bg-white rounded-2xl p-6 border border-slate-100 shadow-sm">
+                            <h3 class="font-display font-bold text-slate-800 text-sm mb-4">كثافة الناخبين جغرافياً</h3>
+                            <div class="h-64 w-full"><canvas id="chartVotersByCenter"></canvas></div>
                         </div>
-                        <div class="glass-panel rounded-3xl p-6 md:p-8">
-                            <h3 class="font-heading font-bold text-slate-900 text-lg md:text-xl mb-6">أداء المرتكزات (حسب الإدخال)</h3>
-                            <div class="h-64 md:h-80 w-full"><canvas id="chartMarkersPerf"></canvas></div>
+                        <div class="bg-white rounded-2xl p-6 border border-slate-100 shadow-sm">
+                            <h3 class="font-display font-bold text-slate-800 text-sm mb-4">نسب الإنجاز للمرتكزات</h3>
+                            <div class="h-64 w-full flex items-center justify-center"><canvas id="chartMarkersPerf"></canvas></div>
                         </div>
                     </div>
                 </div>
 
-                <!-- Shared Table Wrapper Generator -->
                 <script>
                     function renderTableWrapper(id, title, colorClass, btnIcon, btnText, excelName, columnsHtml, hideSearch = true) {
+                        // Map color strings to Tailwind colors for buttons
+                        const btnColorMap = {
+                            'brand': 'bg-brand-600 hover:bg-brand-700 text-white',
+                            'emerald': 'bg-emerald-600 hover:bg-emerald-700 text-white',
+                            'purple': 'bg-purple-600 hover:bg-purple-700 text-white',
+                            'rose': 'bg-rose-600 hover:bg-rose-700 text-white'
+                        };
+                        const btnClass = btnColorMap[colorClass] || 'bg-slate-800 text-white';
+
                         document.write(`
                             <div id="${id}" class="tab-pane">
-                                <div class="glass-panel rounded-[2rem] overflow-hidden">
-                                    <div class="p-6 md:p-8 border-b border-slate-200 flex flex-col md:flex-row justify-between gap-5 bg-white/60 items-start md:items-center">
-                                        <div class="flex-1 w-full">
-                                            <h2 class="text-2xl md:text-3xl font-heading font-black text-slate-900 mb-2">${title}</h2>
+                                <div class="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden flex flex-col h-[calc(100vh-140px)] md:h-[calc(100vh-160px)]">
+                                    
+                                    <!-- Toolbar -->
+                                    <div class="p-4 md:p-6 border-b border-slate-100 flex flex-col lg:flex-row justify-between gap-4 items-start lg:items-center bg-slate-50/50">
+                                        <div class="flex-1 w-full flex items-center gap-4">
+                                            <h2 class="text-xl font-display font-bold text-slate-800 hidden md:block">${title}</h2>
                                             ${!hideSearch ? `
-                                            <div class="relative w-full max-w-lg mt-3">
-                                                <input type="text" id="search-${id}" onkeyup="filter${id.charAt(0).toUpperCase() + id.slice(1)}()" placeholder="بحث سريع..." class="admin-only w-full pr-12 pl-5 py-3.5 rounded-2xl border-2 border-slate-200 focus:border-${colorClass}-500 outline-none text-base shadow-sm transition-all bg-white font-medium">
-                                                <i class="fas fa-search admin-only absolute right-5 top-4 text-slate-400 text-lg"></i>
+                                            <div class="relative flex-1 max-w-md">
+                                                <input type="text" id="search-${id}" onkeyup="filter${id.charAt(0).toUpperCase() + id.slice(1)}()" placeholder="بحث سريع عن اسم، رقم..." class="w-full pr-10 pl-4 py-2.5 rounded-xl border border-slate-200 focus:border-brand-500 focus:ring-1 focus:ring-brand-500 outline-none text-sm transition-all bg-white font-medium">
+                                                <i class="fas fa-search absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400"></i>
                                             </div>` : ''}
                                         </div>
-                                        <div class="flex flex-wrap items-center gap-3 w-full md:w-auto mt-4 md:mt-0">
-                                            <button onclick="exportToExcel('${id}', '${excelName}')" class="admin-only bg-white border-2 border-slate-200 hover:border-slate-300 hover:bg-slate-50 text-slate-700 px-4 py-3 rounded-2xl text-sm md:text-base font-bold transition-all shadow-sm"><i class="fas fa-download text-emerald-600 ml-2 text-lg"></i>تصدير</button>
-                                            <button onclick="downloadTemplate('${id}')" class="admin-only bg-amber-50 border-2 border-amber-200 hover:bg-amber-100 text-amber-800 px-4 py-3 rounded-2xl text-sm md:text-base font-bold transition-all shadow-sm"><i class="fas fa-file-excel ml-2 text-lg"></i>قالب</button>
-                                            <button onclick="document.getElementById('import-${id}').click()" class="admin-only bg-blue-50 border-2 border-blue-200 hover:bg-blue-100 text-blue-800 px-4 py-3 rounded-2xl text-sm md:text-base font-bold transition-all shadow-sm"><i class="fas fa-upload ml-2 text-lg"></i>استيراد</button>
+                                        <div class="flex flex-wrap items-center gap-2 w-full lg:w-auto">
+                                            <button onclick="openFormModal('${id.slice(0, -1)}')" class="${btnClass} px-4 py-2.5 rounded-xl font-bold text-sm transition-transform active:scale-95 flex items-center justify-center gap-2 flex-1 md:flex-none shadow-sm"><i class="fas ${btnIcon}"></i> ${btnText}</button>
+                                            <div class="h-8 w-px bg-slate-200 mx-1 hidden md:block"></div>
+                                            <button onclick="exportToExcel('${id}', '${excelName}')" class="admin-only bg-white border border-slate-200 hover:bg-slate-50 text-slate-600 px-3 py-2.5 rounded-xl text-sm font-bold transition-all shadow-sm" title="تصدير إكسل"><i class="fas fa-file-export text-slate-400"></i></button>
+                                            <button onclick="document.getElementById('import-${id}').click()" class="admin-only bg-white border border-slate-200 hover:bg-slate-50 text-slate-600 px-3 py-2.5 rounded-xl text-sm font-bold transition-all shadow-sm" title="استيراد بيانات"><i class="fas fa-file-import text-slate-400"></i></button>
                                             <input type="file" id="import-${id}" class="hidden" accept=".xlsx, .xls" onchange="handleExcelImport(event, '${id}')">
-                                            <button onclick="openFormModal('${id.slice(0, -1)}')" class="bg-${colorClass}-600 hover:bg-${colorClass}-700 text-white px-6 py-3.5 rounded-2xl font-bold text-sm md:text-base shadow-xl shadow-${colorClass}-600/30 transition-transform active:scale-95 flex items-center justify-center gap-2 w-full md:w-auto"><i class="fas ${btnIcon} text-lg"></i> ${btnText}</button>
                                         </div>
                                     </div>
-                                    <div class="table-container overflow-x-auto w-full bg-white">
+
+                                    <!-- Table -->
+                                    <div class="table-container overflow-x-auto flex-1 bg-white relative">
                                         <table class="w-full text-right border-collapse whitespace-nowrap min-w-[800px]">
-                                            <thead>
-                                                <tr class="bg-slate-50/80 border-b-2 border-slate-200 text-slate-500 text-sm font-bold uppercase tracking-wide">
+                                            <thead class="sticky top-0 bg-slate-50 shadow-sm z-10">
+                                                <tr class="border-b border-slate-200 text-slate-500 text-xs font-bold uppercase tracking-wider">
                                                     ${columnsHtml}
                                                 </tr>
                                             </thead>
-                                            <tbody id="${id}-tbody" class="divide-y divide-slate-100 text-slate-700 text-sm md:text-base font-medium"></tbody>
+                                            <tbody id="${id}-tbody" class="divide-y divide-slate-100 text-slate-700 text-sm font-medium"></tbody>
                                         </table>
                                     </div>
                                 </div>
@@ -346,59 +417,56 @@
                     }
                 </script>
 
-                <!-- Centers Tab -->
-                <script>renderTableWrapper('centers', 'مراكز الاقتراع', 'enterprise', 'fa-plus', 'إضافة مركز', 'المراكز', `
-                    <th class="py-4 px-5 text-center w-40">إجراءات</th>
-                    <th class="py-4 px-5">المحافظة/القضاء</th>
-                    <th class="py-4 px-5">رقم واسم التسجيل</th>
-                    <th class="py-4 px-5">رقم الاقتراع</th>
-                    <th class="py-4 px-5">المركز الفعلي</th>
+                <!-- Setup Tables -->
+                <script>renderTableWrapper('centers', 'مراكز الاقتراع', 'brand', 'fa-plus', 'إضافة مركز', 'المراكز', `
+                    <th class="py-3 px-4 text-center w-32">أدوات</th>
+                    <th class="py-3 px-4">المنطقة/القضاء</th>
+                    <th class="py-3 px-4">رقم واسم التسجيل</th>
+                    <th class="py-3 px-4">المحطة/الاقتراع</th>
+                    <th class="py-3 px-4">موقع المركز (المدرسة)</th>
                 `, true);</script>
 
-                <!-- Voters Tab -->
-                <script>renderTableWrapper('voters', 'سجل الناخبين', 'emerald', 'fa-user-plus', 'إضافة ناخب', 'الناخبين', `
-                    <th class="py-4 px-5 text-center w-40">إجراءات</th>
-                    <th class="py-4 px-5">الاسم الكامل</th>
-                    <th class="py-4 px-5">رقم الناخب والهاتف</th>
-                    <th class="py-4 px-5">المركز المخصص</th>
-                    <th class="py-4 px-5">المرتكز المسؤول</th>
+                <script>renderTableWrapper('voters', 'سجل الناخبين', 'emerald', 'fa-user-plus', 'تسجيل ناخب', 'الناخبين', `
+                    <th class="py-3 px-4 text-center w-32">أدوات</th>
+                    <th class="py-3 px-4">اسم الناخب الثلاثي</th>
+                    <th class="py-3 px-4">البيانات (الرقم والهاتف)</th>
+                    <th class="py-3 px-4">المركز المخصص</th>
+                    <th class="py-3 px-4">المرتكز المسؤول</th>
                 `, false);</script>
 
-                <!-- Markers Tab -->
                 <script>renderTableWrapper('markers', 'إدارة المرتكزات', 'purple', 'fa-user-tie', 'إضافة مرتكز', 'المرتكزات', `
-                    <th class="py-4 px-5 text-center w-56">إجراءات</th>
-                    <th class="py-4 px-5">الاسم الكامل</th>
-                    <th class="py-4 px-5">الهاتف ورقم الناخب</th>
-                    <th class="py-4 px-5 text-center">عدد ناخبيه</th>
+                    <th class="py-3 px-4 text-center w-40">أدوات</th>
+                    <th class="py-3 px-4">الاسم الكامل</th>
+                    <th class="py-3 px-4">معلومات الاتصال</th>
+                    <th class="py-3 px-4 text-center">القاعدة الانتخابية</th>
                 `, true);</script>
 
-                <!-- Observers Tab -->
-                <script>renderTableWrapper('observers', 'المراقبين الميدانيين', 'rose', 'fa-user-shield', 'إضافة مراقب', 'المراقبين', `
-                    <th class="py-4 px-5 text-center w-56">إجراءات</th>
-                    <th class="py-4 px-5">الاسم الكامل</th>
-                    <th class="py-4 px-5">الهاتف ورقم الناخب</th>
-                    <th class="py-4 px-5">مركز المراقبة</th>
+                <script>renderTableWrapper('observers', 'المراقبين الميدانيين', 'rose', 'fa-user-shield', 'تعيين مراقب', 'المراقبين', `
+                    <th class="py-3 px-4 text-center w-40">أدوات</th>
+                    <th class="py-3 px-4">اسم المراقب</th>
+                    <th class="py-3 px-4">معلومات الاتصال</th>
+                    <th class="py-3 px-4">نطاق المراقبة</th>
                 `, true);</script>
 
-                <!-- AI Tab -->
                 <div id="ai_analytics" class="tab-pane admin-only">
-                    <div class="max-w-4xl mx-auto mt-6">
-                        <div class="glass-panel rounded-[2.5rem] p-8 md:p-12 border border-enterprise-200 bg-gradient-to-br from-white to-enterprise-50 shadow-2xl relative overflow-hidden">
-                            <div class="absolute -top-20 -right-20 w-64 h-64 bg-enterprise-400 rounded-full blur-[100px] opacity-20 pointer-events-none"></div>
+                    <div class="max-w-4xl mx-auto mt-4">
+                        <div class="bg-white rounded-3xl p-8 border border-slate-100 shadow-soft relative overflow-hidden">
+                            <div class="absolute top-0 right-0 w-64 h-64 bg-accent-50 rounded-full blur-3xl opacity-50 -z-10 -translate-y-1/2 translate-x-1/4"></div>
                             
-                            <div class="flex items-center gap-6 mb-10 relative z-10">
-                                <div class="w-16 h-16 md:w-20 md:h-20 bg-enterprise-600 text-white rounded-3xl flex items-center justify-center text-3xl md:text-4xl shadow-xl shadow-enterprise-600/40"><i class="fas fa-brain"></i></div>
+                            <div class="flex items-center gap-5 mb-8">
+                                <div class="w-14 h-14 bg-accent-100 text-accent-600 rounded-2xl flex items-center justify-center text-2xl shadow-inner border border-accent-200"><i class="fas fa-robot"></i></div>
                                 <div>
-                                    <h2 class="text-2xl md:text-4xl font-heading font-black text-slate-900">المحرك الذكي (AI)</h2>
-                                    <p class="text-slate-500 text-sm md:text-base mt-2 font-medium">تحليل ذكي ومباشر للموقف الانتخابي</p>
+                                    <h2 class="text-2xl font-display font-bold text-slate-800">المستشار الاستراتيجي</h2>
+                                    <p class="text-slate-500 text-sm mt-1">تحليل سريع للبيانات المتوفرة لتقديم توصيات ميدانية.</p>
                                 </div>
                             </div>
-                            <div class="space-y-6 relative z-10">
-                                <div id="ai-output-box" class="bg-white/80 p-8 rounded-3xl border-2 border-white text-slate-700 text-base md:text-lg leading-relaxed min-h-[200px] flex items-center justify-center text-slate-400 text-center shadow-inner font-medium">
-                                    اضغط على الزر أدناه ليقوم المحرك بقراءة البيانات وبناء تقرير ميداني واستراتيجي.
+                            
+                            <div class="space-y-5">
+                                <div id="ai-output-box" class="bg-slate-50 p-6 rounded-2xl border border-slate-100 text-slate-600 text-sm leading-relaxed min-h-[160px] flex items-center justify-center text-center">
+                                    انقر على الزر أدناه لمعالجة البيانات واستخراج رؤى استراتيجية.
                                 </div>
-                                <button onclick="generateAiInsights()" id="btn-run-ai" class="w-full bg-enterprise-600 hover:bg-enterprise-700 text-white font-bold py-5 rounded-2xl shadow-xl shadow-enterprise-600/30 transition-transform active:scale-95 text-lg md:text-xl flex justify-center items-center gap-3">
-                                    <i class="fas fa-wand-magic-sparkles text-2xl"></i> توليد التقرير الاستراتيجي
+                                <button onclick="generateAiInsights()" id="btn-run-ai" class="w-full bg-accent-600 hover:bg-accent-700 text-white font-bold py-3.5 rounded-xl shadow-md transition-all active:scale-95 text-sm flex justify-center items-center gap-2">
+                                    <i class="fas fa-bolt"></i> تشغيل التحليل الآن
                                 </button>
                             </div>
                         </div>
@@ -409,169 +477,155 @@
         </main>
 
         <!-- Mobile Floating Add Button -->
-        <button onclick="openQuickAddModal()" class="md:hidden floating-btn fixed bottom-24 left-6 z-[100] w-16 h-16 bg-gradient-to-tr from-enterprise-700 to-enterprise-500 text-white rounded-full flex items-center justify-center shadow-2xl shadow-enterprise-600/50 border-4 border-white transition-transform active:scale-90">
-            <i class="fas fa-plus text-3xl"></i>
+        <button onclick="openQuickAddModal()" class="md:hidden floating-btn fixed bottom-20 left-4 z-50 w-14 h-14 bg-brand-600 text-white rounded-full flex items-center justify-center shadow-lg border-2 border-white transition-transform active:scale-90">
+            <i class="fas fa-plus text-xl"></i>
         </button>
 
-        <!-- Mobile Bottom Navigation -->
-        <nav class="md:hidden fixed bottom-0 inset-x-0 bg-white/95 backdrop-blur-2xl border-t border-slate-200 h-20 flex items-center justify-around z-[100] px-2 shadow-[0_-10px_30px_rgba(0,0,0,0.08)] pb-2">
-            <a href="#" onclick="switchTab('dashboard', this)" id="mob-nav-dashboard" class="admin-only mobile-nav-item flex flex-col items-center justify-center flex-1 py-2 text-enterprise-600 active transition-colors"><i class="fas fa-chart-pie text-2xl mb-1"></i><span class="text-[10px] font-bold">المؤشرات</span></a>
-            <a href="#" onclick="switchTab('centers', this)" class="mobile-nav-item flex flex-col items-center justify-center flex-1 py-2 text-slate-400 hover:text-slate-700 transition-colors"><i class="fas fa-building text-2xl mb-1"></i><span class="text-[10px] font-bold">المراكز</span></a>
-            <a href="#" onclick="switchTab('voters', this)" id="mob-nav-voters" class="mobile-nav-item flex flex-col items-center justify-center flex-1 py-2 text-slate-400 hover:text-slate-700 transition-colors"><i class="fas fa-users text-2xl mb-1"></i><span class="text-[10px] font-bold">الناخبين</span></a>
-            <a href="#" onclick="switchTab('markers', this)" class="mobile-nav-item flex flex-col items-center justify-center flex-1 py-2 text-slate-400 hover:text-slate-700 transition-colors"><i class="fas fa-user-tie text-2xl mb-1"></i><span class="text-[10px] font-bold">المرتكزات</span></a>
-            <a href="#" onclick="switchTab('observers', this)" class="mobile-nav-item flex flex-col items-center justify-center flex-1 py-2 text-slate-400 hover:text-slate-700 transition-colors"><i class="fas fa-user-shield text-2xl mb-1"></i><span class="text-[10px] font-bold">المراقبين</span></a>
+        <nav class="md:hidden fixed bottom-0 inset-x-0 bg-white border-t border-slate-200 h-16 flex items-center justify-around z-50 shadow-[0_-5px_15px_rgba(0,0,0,0.05)] pb-safe">
+            <a href="#" onclick="switchTab('dashboard', this)" id="mob-nav-dashboard" class="admin-only mobile-nav-item flex flex-col items-center justify-center flex-1 py-1 text-brand-600 active transition-colors"><i class="fas fa-chart-pie text-lg mb-1"></i><span class="text-[10px] font-bold">الرئيسية</span></a>
+            <a href="#" onclick="switchTab('centers', this)" class="mobile-nav-item flex flex-col items-center justify-center flex-1 py-1 text-slate-400 hover:text-slate-600 transition-colors"><i class="fas fa-building text-lg mb-1"></i><span class="text-[10px] font-bold">المراكز</span></a>
+            <a href="#" onclick="switchTab('voters', this)" id="mob-nav-voters" class="mobile-nav-item flex flex-col items-center justify-center flex-1 py-1 text-slate-400 hover:text-slate-600 transition-colors"><i class="fas fa-users text-lg mb-1"></i><span class="text-[10px] font-bold">الناخبين</span></a>
+            <a href="#" onclick="switchTab('markers', this)" class="mobile-nav-item flex flex-col items-center justify-center flex-1 py-1 text-slate-400 hover:text-slate-600 transition-colors"><i class="fas fa-user-tie text-lg mb-1"></i><span class="text-[10px] font-bold">المرتكزات</span></a>
+            <a href="#" onclick="switchTab('observers', this)" class="mobile-nav-item flex flex-col items-center justify-center flex-1 py-1 text-slate-400 hover:text-slate-600 transition-colors"><i class="fas fa-shield-alt text-lg mb-1"></i><span class="text-[10px] font-bold">المراقبة</span></a>
         </nav>
     </div>
 
-    <!-- Settings Modal -->
-    <div id="settings-modal" class="fixed inset-0 z-[650] modal-overlay flex items-end md:items-center justify-center p-0 md:p-6">
-        <div class="absolute inset-0 bg-slate-900/60 backdrop-blur-sm" onclick="toggleSettingsModal()"></div>
-        <div class="modal-content bg-white md:rounded-[2rem] rounded-t-[2rem] shadow-2xl w-full max-w-xl relative flex flex-col p-8 pb-12 md:pb-8">
-            <div class="w-16 h-1.5 bg-slate-200 rounded-full mx-auto mb-6 md:hidden"></div>
-            <div class="flex justify-between items-center mb-6 pb-4 border-b border-slate-100">
-                <h3 class="font-heading font-black text-2xl text-slate-900">إعدادات النظام</h3>
-                <button onclick="toggleSettingsModal()" class="w-10 h-10 rounded-full bg-slate-100 text-slate-500 hover:text-rose-500 hover:bg-rose-50 flex items-center justify-center transition-colors text-lg"><i class="fas fa-times"></i></button>
+    <div id="settings-modal" class="fixed inset-0 z-[650] modal-overlay flex items-center justify-center p-4">
+        <div class="absolute inset-0 bg-slate-900/40 backdrop-blur-sm" onclick="toggleSettingsModal()"></div>
+        <div class="modal-content bg-white rounded-3xl shadow-2xl w-full max-w-lg relative p-6 border border-slate-100">
+            <div class="flex justify-between items-center mb-6">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-slate-100 text-slate-600 flex items-center justify-center"><i class="fas fa-sliders-h"></i></div>
+                    <h3 class="font-display font-bold text-xl text-slate-800">تكوين النظام</h3>
+                </div>
+                <button onclick="toggleSettingsModal()" class="w-8 h-8 rounded-full bg-slate-50 text-slate-400 hover:bg-slate-100 transition-colors flex items-center justify-center"><i class="fas fa-times"></i></button>
             </div>
             
-            <form onsubmit="saveSettings(event)" class="space-y-5 mb-6">
+            <form onsubmit="saveSettings(event)" class="space-y-4 mb-6">
                 <div>
-                    <label class="block text-sm font-bold text-slate-700 mb-2">رابط النظام (Google Apps Script) للبرمجة</label>
-                    <input type="url" id="setting-gas-url" class="w-full px-5 py-4 border-2 border-slate-200 rounded-2xl font-mono text-sm text-left outline-none focus:border-enterprise-600 focus:bg-white bg-slate-50 transition-colors" dir="ltr" required>
+                    <label class="block text-xs font-bold text-slate-500 mb-1.5 uppercase tracking-wider">رابط ربط قاعدة البيانات (Google Apps Script)</label>
+                    <input type="url" id="setting-gas-url" class="w-full px-4 py-3 border border-slate-200 rounded-xl font-mono text-xs text-left outline-none focus:border-brand-500 focus:ring-1 focus:ring-brand-500 bg-slate-50" dir="ltr" required>
                 </div>
                 <div>
-                    <label class="block text-sm font-bold text-slate-700 mb-2">رابط ملف جوجل شيت (للعرض والمراجعة)</label>
-                    <input type="url" id="setting-sheet-url" class="w-full px-5 py-4 border-2 border-slate-200 rounded-2xl font-mono text-sm text-left outline-none focus:border-emerald-600 focus:bg-white bg-slate-50 transition-colors" dir="ltr" placeholder="https://docs.google.com/spreadsheets/d/...">
+                    <label class="block text-xs font-bold text-slate-500 mb-1.5 uppercase tracking-wider">رابط ملف العرض (Google Sheet)</label>
+                    <input type="url" id="setting-sheet-url" class="w-full px-4 py-3 border border-slate-200 rounded-xl font-mono text-xs text-left outline-none focus:border-brand-500 focus:ring-1 focus:ring-brand-500 bg-slate-50" dir="ltr" placeholder="https://docs.google.com/spreadsheets/d/...">
                 </div>
-                <button type="submit" class="w-full bg-slate-900 hover:bg-slate-800 text-white py-4 rounded-2xl font-bold text-lg shadow-xl shadow-slate-900/20 transition-transform active:scale-95 flex items-center justify-center gap-3 mt-2">
-                    <i class="fas fa-save text-xl"></i> حفظ الإعدادات
+                <button type="submit" class="w-full bg-slate-800 hover:bg-slate-900 text-white py-3 rounded-xl font-bold text-sm transition-transform active:scale-95 flex items-center justify-center gap-2 mt-2 shadow-md">
+                    <i class="fas fa-save"></i> حفظ الإعدادات
                 </button>
             </form>
 
-            <div class="border-t-2 border-slate-100 pt-6 space-y-4 bg-slate-50 -mx-8 -mb-12 md:-mb-8 p-8 rounded-b-[2rem]">
-                <h4 class="font-bold text-sm text-slate-700 mb-2 flex items-center gap-2"><i class="fas fa-cloud text-blue-500 text-lg"></i> التحكم السحابي والمحلي</h4>
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    <button id="btn-upload-cloud" onclick="uploadAllToCloud()" class="w-full bg-blue-100/50 hover:bg-blue-100 text-blue-700 py-4 rounded-2xl text-sm font-bold flex items-center justify-center gap-2 transition-colors border-2 border-blue-200">
-                        <i class="fas fa-cloud-upload-alt text-lg"></i> رفع إجباري للسحابة
-                    </button>
-                    <button onclick="exportBackup()" class="w-full bg-white hover:bg-slate-100 text-slate-700 py-4 rounded-2xl text-sm font-bold flex items-center justify-center gap-2 transition-colors border-2 border-slate-200">
-                        <i class="fas fa-download text-lg"></i> تحميل نسخة احتياطية
-                    </button>
-                </div>
+            <div class="border-t border-slate-100 pt-5 mt-2">
+                <p class="text-xs font-medium text-slate-500 mb-3 text-center">أدوات النسخ الاحتياطي (تعمل محلياً)</p>
+                <button onclick="exportBackup()" class="w-full bg-white hover:bg-slate-50 text-slate-700 py-2.5 rounded-xl text-xs font-bold flex items-center justify-center gap-2 transition-colors border border-slate-200">
+                    <i class="fas fa-download"></i> تحميل نسخة محلية (JSON)
+                </button>
             </div>
         </div>
     </div>
 
-    <!-- Quick Add Modal -->
-    <div id="quick-add-modal" class="fixed inset-0 z-[600] modal-overlay flex items-end justify-center p-0">
-        <div class="absolute inset-0 bg-slate-900/60 backdrop-blur-sm" onclick="closeQuickAddModal()"></div>
-        <div class="modal-content bg-white rounded-t-[2.5rem] shadow-2xl w-full relative p-8 pb-14">
-            <div class="w-16 h-1.5 bg-slate-200 rounded-full mx-auto mb-8"></div>
-            <h3 class="font-heading font-black text-2xl mb-8 text-center text-slate-900">إضافة سجل جديد</h3>
-            <div class="grid grid-cols-2 gap-4">
-                <button onclick="closeQuickAddModal(); openFormModal('voter');" class="bg-emerald-50 text-emerald-700 hover:bg-emerald-100 p-6 rounded-[2rem] font-bold text-base transition-colors flex flex-col items-center gap-3 border-2 border-emerald-100"><i class="fas fa-user-plus text-4xl mb-2"></i> ناخب جديد</button>
-                <button onclick="closeQuickAddModal(); openFormModal('marker');" class="bg-purple-50 text-purple-700 hover:bg-purple-100 p-6 rounded-[2rem] font-bold text-base transition-colors flex flex-col items-center gap-3 border-2 border-purple-100"><i class="fas fa-user-tie text-4xl mb-2"></i> مرتكز ميداني</button>
-                <button onclick="closeQuickAddModal(); openFormModal('observer');" class="bg-rose-50 text-rose-700 hover:bg-rose-100 p-6 rounded-[2rem] font-bold text-base transition-colors flex flex-col items-center gap-3 border-2 border-rose-100"><i class="fas fa-user-shield text-4xl mb-2"></i> مراقب كيان</button>
-                <button onclick="closeQuickAddModal(); openFormModal('center');" class="bg-blue-50 text-blue-700 hover:bg-blue-100 p-6 rounded-[2rem] font-bold text-base transition-colors flex flex-col items-center gap-3 border-2 border-blue-100"><i class="fas fa-building text-4xl mb-2"></i> مركز اقتراع</button>
+    <!-- Quick Add Modal (Mobile) -->
+    <div id="quick-add-modal" class="fixed inset-0 z-[600] modal-overlay flex items-end justify-center p-0 md:hidden">
+        <div class="absolute inset-0 bg-slate-900/40 backdrop-blur-sm" onclick="closeQuickAddModal()"></div>
+        <div class="modal-content bg-white rounded-t-3xl shadow-2xl w-full relative p-6 pb-12">
+            <div class="w-12 h-1 bg-slate-200 rounded-full mx-auto mb-6"></div>
+            <h3 class="font-display font-bold text-lg mb-6 text-center text-slate-800">إضافة سجل جديد</h3>
+            <div class="grid grid-cols-2 gap-3">
+                <button onclick="closeQuickAddModal(); openFormModal('voter');" class="bg-emerald-50 text-emerald-700 p-4 rounded-2xl font-bold text-sm flex flex-col items-center gap-2 border border-emerald-100"><i class="fas fa-user-plus text-2xl mb-1"></i> ناخب</button>
+                <button onclick="closeQuickAddModal(); openFormModal('marker');" class="bg-purple-50 text-purple-700 p-4 rounded-2xl font-bold text-sm flex flex-col items-center gap-2 border border-purple-100"><i class="fas fa-user-tie text-2xl mb-1"></i> مرتكز</button>
+                <button onclick="closeQuickAddModal(); openFormModal('observer');" class="bg-rose-50 text-rose-700 p-4 rounded-2xl font-bold text-sm flex flex-col items-center gap-2 border border-rose-100"><i class="fas fa-shield-alt text-2xl mb-1"></i> مراقب</button>
+                <button onclick="closeQuickAddModal(); openFormModal('center');" class="bg-brand-50 text-brand-700 p-4 rounded-2xl font-bold text-sm flex flex-col items-center gap-2 border border-brand-100"><i class="fas fa-building text-2xl mb-1"></i> مركز</button>
             </div>
         </div>
     </div>
 
-    <!-- Unified Forms Modal -->
-    <div id="unified-modal" class="fixed inset-0 z-[600] modal-overlay flex items-end md:items-center justify-center p-0 md:p-6">
-        <div class="absolute inset-0 bg-slate-900/60 backdrop-blur-sm" onclick="closeModal()"></div>
-        <div class="modal-content bg-slate-50 md:rounded-[2rem] rounded-t-[2rem] shadow-2xl w-full max-w-5xl relative flex flex-col h-[90vh] md:h-auto md:max-h-[90vh] overflow-hidden">
+    <div id="unified-modal" class="fixed inset-0 z-[600] modal-overlay flex items-center justify-center p-4">
+        <div class="absolute inset-0 bg-slate-900/40 backdrop-blur-sm" onclick="closeModal()"></div>
+        <div class="modal-content bg-white rounded-3xl shadow-2xl w-full max-w-2xl relative flex flex-col max-h-[90vh] overflow-hidden border border-slate-100">
             
-            <div class="flex items-center justify-between p-6 md:p-8 border-b border-slate-200 bg-white sticky top-0 z-10 shadow-sm">
-                <div class="w-16 h-1.5 bg-slate-200 rounded-full absolute top-3 left-1/2 -translate-x-1/2 md:hidden"></div>
-                <h3 id="modal-title" class="text-xl md:text-3xl font-heading font-black text-slate-900 mt-4 md:mt-0">إدارة السجل</h3>
-                <button onclick="closeModal()" class="w-12 h-12 rounded-full bg-slate-100 text-slate-500 hover:bg-rose-100 hover:text-rose-600 transition-colors flex items-center justify-center mt-4 md:mt-0 text-xl"><i class="fas fa-times"></i></button>
+            <div class="flex items-center justify-between p-5 border-b border-slate-100 bg-slate-50/50">
+                <h3 id="modal-title" class="text-lg font-display font-bold text-slate-800">إدارة السجل</h3>
+                <button onclick="closeModal()" class="w-8 h-8 rounded-full bg-white border border-slate-200 text-slate-500 hover:bg-slate-100 transition-colors flex items-center justify-center text-sm"><i class="fas fa-times"></i></button>
             </div>
 
-            <div class="p-6 md:p-8 overflow-y-auto flex-1 pb-12 md:pb-8">
-                
-                <!-- Reusable form generator logic exists in JS, forms defined below -->
+            <div class="p-6 overflow-y-auto custom-scrollbar">
                 <style> 
-                    .form-grid { display: grid; gap: 1.5rem; grid-template-columns: repeat(1, minmax(0, 1fr)); }
-                    @media (min-width: 768px) { .form-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-                    .form-grid-3 { display: grid; gap: 1.5rem; grid-template-columns: repeat(1, minmax(0, 1fr)); }
-                    @media (min-width: 768px) { .form-grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-                    .form-input { width: 100%; border: 2px solid #e2e8f0; border-radius: 1rem; padding: 1rem 1.25rem; font-size: 1rem; outline: none; transition: border-color 0.2s; background: #f8fafc; font-weight: 500; }
-                    .form-input:focus { background: #fff; }
-                    .form-label { display: block; font-size: 0.875rem; font-weight: 700; color: #475569; margin-bottom: 0.5rem; }
-                    .form-btn { width: 100%; color: white; font-weight: 900; padding: 1.25rem; border-radius: 1rem; margin-top: 1.5rem; font-size: 1.125rem; transition: transform 0.1s, box-shadow 0.2s; display: flex; justify-content: center; align-items: center; gap: 0.75rem; }
+                    .form-grid { display: grid; gap: 1rem; grid-template-columns: repeat(1, minmax(0, 1fr)); }
+                    @media (min-width: 640px) { .form-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+                    .form-input { width: 100%; border: 1px solid #e2e8f0; border-radius: 0.75rem; padding: 0.75rem 1rem; font-size: 0.875rem; outline: none; transition: all 0.2s; background: #f8fafc; color: #334155; font-weight: 500; }
+                    .form-input:focus { background: #ffffff; border-color: #0d9488; box-shadow: 0 0 0 2px rgba(13, 148, 136, 0.1); }
+                    .form-label { display: block; font-size: 0.75rem; font-weight: 700; color: #64748b; margin-bottom: 0.375rem; }
+                    .form-btn { width: 100%; color: white; font-weight: 700; padding: 0.875rem; border-radius: 0.75rem; margin-top: 1.5rem; font-size: 0.875rem; transition: all 0.2s; display: flex; justify-content: center; align-items: center; gap: 0.5rem; }
                     .form-btn:active { transform: scale(0.98); }
                 </style>
 
                 <!-- Center Form -->
                 <form id="form-center" class="hidden" onsubmit="saveEntity(event, 'center')">
                     <input type="hidden" id="c_id">
-                    <div class="bg-white p-6 md:p-8 rounded-3xl border border-slate-200 form-grid-3 shadow-sm">
-                        <div><label class="form-label">المحافظة</label><input type="text" id="c_gov" class="form-input focus:border-blue-500" required></div>
-                        <div><label class="form-label">القضاء</label><input type="text" id="c_district" class="form-input focus:border-blue-500"></div>
-                        <div><label class="form-label">الناحية</label><input type="text" id="c_subDistrict" class="form-input focus:border-blue-500"></div>
-                        <div><label class="form-label">رقم التسجيل</label><input type="text" id="c_regCode" class="form-input font-mono focus:border-blue-500"></div>
-                        <div class="md:col-span-2"><label class="form-label">اسم مركز التسجيل</label><input type="text" id="c_regName" class="form-input focus:border-blue-500"></div>
-                        <div><label class="form-label">رقم الاقتراع</label><input type="text" id="c_pollNum" class="form-input font-mono focus:border-blue-500" required></div>
-                        <div class="md:col-span-2"><label class="form-label">المركز الفعلي (اسم المدرسة)</label><input type="text" id="c_actualPollName" class="form-input focus:border-blue-500 font-bold" required></div>
-                        <div class="md:col-span-3"><label class="form-label">العنوان الجغرافي الدقيق</label><input type="text" id="c_actualPollAddress" class="form-input focus:border-blue-500"></div>
+                    <div class="form-grid">
+                        <div><label class="form-label">المحافظة</label><input type="text" id="c_gov" class="form-input" required></div>
+                        <div><label class="form-label">القضاء</label><input type="text" id="c_district" class="form-input"></div>
+                        <div><label class="form-label">رقم التسجيل</label><input type="text" id="c_regCode" class="form-input font-mono text-left" dir="ltr"></div>
+                        <div><label class="form-label">اسم مركز التسجيل</label><input type="text" id="c_regName" class="form-input"></div>
+                        <div><label class="form-label">رقم الاقتراع (المحطة)</label><input type="text" id="c_pollNum" class="form-input font-mono font-bold text-brand-600 text-left" dir="ltr" required></div>
+                        <div class="sm:col-span-2"><label class="form-label">المركز الفعلي (المدرسة)</label><input type="text" id="c_actualPollName" class="form-input font-bold" required></div>
                     </div>
-                    <button type="submit" id="btn-save-center" class="form-btn bg-blue-600 hover:bg-blue-700 shadow-lg shadow-blue-600/30">حفظ المركز</button>
+                    <button type="submit" id="btn-save-center" class="form-btn bg-brand-600 hover:bg-brand-700 shadow-sm"><i class="fas fa-check"></i> حفظ المركز</button>
                 </form>
 
                 <!-- Voter Form -->
                 <form id="form-voter" class="hidden" onsubmit="saveEntity(event, 'voter')">
                     <input type="hidden" id="v_id">
-                    <div class="bg-white p-6 md:p-8 rounded-3xl border border-slate-200 form-grid shadow-sm">
-                        <div class="md:col-span-2"><label class="form-label">الاسم الكامل (الرباعي واللقب)</label><input type="text" id="v_name" class="form-input focus:border-emerald-500 text-lg" required></div>
-                        <div><label class="form-label">رقم الناخب (8 أرقام فقط)</label><input type="text" id="v_voterId" class="form-input font-mono focus:border-emerald-500 tracking-widest text-lg" minlength="8" maxlength="8" pattern="\d{8}" oninput="this.value=this.value.replace(/[^0-9]/g,'')" required></div>
-                        <div><label class="form-label">رقم الهاتف</label><input type="text" id="v_phone" class="form-input font-mono focus:border-emerald-500 tracking-wider text-lg" placeholder="07..."></div>
-                        <div><label class="form-label">المركز المخصص</label><input type="text" id="v_center" list="centers-list" class="form-input focus:border-emerald-500" required></div>
-                        <div><label class="form-label">المرتكز الميداني المسؤول</label><input type="text" id="v_marker" list="markers-list" class="form-input focus:border-emerald-500 font-bold text-emerald-800" required></div>
-                        <div class="md:col-span-2"><label class="form-label">العنوان السكني</label><input type="text" id="v_address" class="form-input focus:border-emerald-500"></div>
+                    <div class="form-grid">
+                        <div class="sm:col-span-2"><label class="form-label">الاسم الثلاثي واللقب</label><input type="text" id="v_name" class="form-input text-base" required></div>
+                        <div><label class="form-label">رقم الناخب البايومتري (8 أرقام)</label><input type="text" id="v_voterId" class="form-input font-mono tracking-widest text-left" dir="ltr" minlength="8" maxlength="8" pattern="\d{8}" oninput="this.value=this.value.replace(/[^0-9]/g,'')" required></div>
+                        <div><label class="form-label">رقم الهاتف النشط</label><input type="text" id="v_phone" class="form-input font-mono tracking-wider text-left" dir="ltr" placeholder="07..."></div>
+                        <div><label class="form-label">المركز المخصص له</label><input type="text" id="v_center" list="centers-list" class="form-input" required></div>
+                        <div><label class="form-label">المرتكز الميداني المسؤول</label><input type="text" id="v_marker" list="markers-list" class="form-input font-bold text-emerald-700" required></div>
+                        <div class="sm:col-span-2"><label class="form-label">ملاحظات / عنوان</label><input type="text" id="v_address" class="form-input"></div>
                     </div>
-                    <button type="submit" id="btn-save-voter" class="form-btn bg-emerald-600 hover:bg-emerald-700 shadow-lg shadow-emerald-600/30">حفظ بيانات الناخب</button>
+                    <button type="submit" id="btn-save-voter" class="form-btn bg-emerald-600 hover:bg-emerald-700 shadow-sm"><i class="fas fa-check"></i> تسجيل الناخب</button>
                 </form>
 
                 <!-- Marker Form -->
                 <form id="form-marker" class="hidden" onsubmit="saveEntity(event, 'marker')">
                     <input type="hidden" id="m_id">
-                    <div class="bg-white p-6 md:p-8 rounded-3xl border border-slate-200 form-grid shadow-sm">
-                        <div class="md:col-span-2"><label class="form-label">الاسم الكامل</label><input type="text" id="m_name" class="form-input focus:border-purple-500 text-lg" required></div>
-                        <div><label class="form-label">رقم الهاتف النشط (للواتساب)</label><input type="text" id="m_phone" class="form-input font-mono focus:border-purple-500 tracking-wider text-lg" required></div>
-                        <div><label class="form-label">رقم الناخب (8 أرقام)</label><input type="text" id="m_voterId" class="form-input font-mono focus:border-purple-500 tracking-widest text-lg" minlength="8" maxlength="8" pattern="\d{8}" oninput="this.value=this.value.replace(/[^0-9]/g,'')"></div>
-                        <div class="md:col-span-2"><label class="form-label">العنوان / المنطقة المسؤولة</label><input type="text" id="m_address" class="form-input focus:border-purple-500"></div>
+                    <div class="form-grid">
+                        <div class="sm:col-span-2"><label class="form-label">الاسم الكامل للمرتكز</label><input type="text" id="m_name" class="form-input text-base" required></div>
+                        <div><label class="form-label">رقم الهاتف (واتساب)</label><input type="text" id="m_phone" class="form-input font-mono tracking-wider text-left" dir="ltr" required></div>
+                        <div><label class="form-label">رقم الناخب الخاص به</label><input type="text" id="m_voterId" class="form-input font-mono tracking-widest text-left" dir="ltr" minlength="8" maxlength="8" pattern="\d{8}" oninput="this.value=this.value.replace(/[^0-9]/g,'')"></div>
+                        <div class="sm:col-span-2"><label class="form-label">المنطقة الجغرافية التابعة له</label><input type="text" id="m_address" class="form-input"></div>
                     </div>
-                    <button type="submit" id="btn-save-marker" class="form-btn bg-purple-600 hover:bg-purple-700 shadow-lg shadow-purple-600/30">حفظ المرتكز</button>
+                    <button type="submit" id="btn-save-marker" class="form-btn bg-purple-600 hover:bg-purple-700 shadow-sm"><i class="fas fa-check"></i> حفظ بيانات المرتكز</button>
                 </form>
 
                 <!-- Observer Form -->
                 <form id="form-observer" class="hidden" onsubmit="saveEntity(event, 'observer')">
                     <input type="hidden" id="o_id">
-                    <div class="bg-white p-6 md:p-8 rounded-3xl border border-slate-200 form-grid shadow-sm">
-                        <div class="md:col-span-2"><label class="form-label">الاسم الكامل للمراقب</label><input type="text" id="o_name" class="form-input focus:border-rose-500 text-lg" required></div>
-                        <div><label class="form-label">رقم الهاتف الأساسي</label><input type="text" id="o_phone" class="form-input font-mono focus:border-rose-500 tracking-wider text-lg" required></div>
-                        <div><label class="form-label">رقم الناخب (8 أرقام)</label><input type="text" id="o_voterId" class="form-input font-mono focus:border-rose-500 tracking-widest text-lg" minlength="8" maxlength="8" pattern="\d{8}" oninput="this.value=this.value.replace(/[^0-9]/g,'')"></div>
-                        <div class="md:col-span-2"><label class="form-label">مركز المراقبة المعين له</label><input type="text" id="o_center" list="centers-list" class="form-input focus:border-rose-500 font-bold" required></div>
-                        <div class="md:col-span-2"><label class="form-label">العنوان</label><input type="text" id="o_address" class="form-input focus:border-rose-500"></div>
+                    <div class="form-grid">
+                        <div class="sm:col-span-2"><label class="form-label">الاسم الكامل للمراقب</label><input type="text" id="o_name" class="form-input text-base" required></div>
+                        <div><label class="form-label">رقم الهاتف</label><input type="text" id="o_phone" class="form-input font-mono tracking-wider text-left" dir="ltr" required></div>
+                        <div><label class="form-label">رقم الناخب</label><input type="text" id="o_voterId" class="form-input font-mono tracking-widest text-left" dir="ltr" minlength="8" maxlength="8" pattern="\d{8}" oninput="this.value=this.value.replace(/[^0-9]/g,'')"></div>
+                        <div class="sm:col-span-2"><label class="form-label">مركز المراقبة المعين فيه</label><input type="text" id="o_center" list="centers-list" class="form-input font-bold" required></div>
                     </div>
-                    <button type="submit" id="btn-save-observer" class="form-btn bg-rose-600 hover:bg-rose-700 shadow-lg shadow-rose-600/30">حفظ المراقب</button>
+                    <button type="submit" id="btn-save-observer" class="form-btn bg-rose-600 hover:bg-rose-700 shadow-sm"><i class="fas fa-check"></i> تعيين المراقب</button>
                 </form>
             </div>
         </div>
     </div>
 
-    <!-- Confirm Dialog -->
-    <div id="confirm-modal" class="fixed inset-0 z-[700] modal-overlay flex items-center justify-center p-6">
-        <div class="absolute inset-0 bg-slate-900/60 backdrop-blur-sm"></div>
-        <div class="modal-content bg-white rounded-3xl shadow-2xl w-full max-w-md text-center p-8 md:p-10 relative">
-            <div class="w-20 h-20 bg-rose-100 text-rose-600 rounded-full flex items-center justify-center text-4xl mx-auto mb-6">
-                <i class="fas fa-exclamation-triangle"></i>
+    <!-- Confirm Delete Dialog -->
+    <div id="confirm-modal" class="fixed inset-0 z-[700] modal-overlay flex items-center justify-center p-4">
+        <div class="absolute inset-0 bg-slate-900/40 backdrop-blur-sm"></div>
+        <div class="modal-content bg-white rounded-3xl shadow-xl w-full max-w-sm text-center p-6 relative">
+            <div class="w-16 h-16 bg-rose-50 text-rose-500 rounded-full flex items-center justify-center text-2xl mx-auto mb-4 border border-rose-100">
+                <i class="fas fa-trash-alt"></i>
             </div>
-            <h3 class="text-2xl font-black text-slate-900 mb-3">تحذير الحذف</h3>
-            <p class="text-slate-500 text-base mb-8 font-medium">هل أنت متأكد من الحذف النهائي لهذا السجل؟ لا يمكن التراجع عن هذه الخطوة.</p>
-            <div class="flex gap-4">
-                <button onclick="closeConfirm()" class="flex-1 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold py-4 rounded-2xl text-lg transition-colors">إلغاء</button>
-                <button id="btn-confirm-yes" class="flex-1 bg-rose-600 hover:bg-rose-700 text-white font-bold py-4 rounded-2xl text-lg shadow-lg shadow-rose-600/30 transition-transform active:scale-95">نعم، احذف</button>
+            <h3 class="text-lg font-bold text-slate-800 mb-2">تأكيد الحذف</h3>
+            <p class="text-slate-500 text-sm mb-6">هل أنت متأكد من حذف هذا السجل نهائياً؟ لا يمكن التراجع.</p>
+            <div class="flex gap-3">
+                <button onclick="closeConfirm()" class="flex-1 bg-slate-50 hover:bg-slate-100 border border-slate-200 text-slate-600 font-bold py-2.5 rounded-xl text-sm transition-colors">إلغاء</button>
+                <button id="btn-confirm-yes" class="flex-1 bg-rose-500 hover:bg-rose-600 text-white font-bold py-2.5 rounded-xl text-sm shadow-sm transition-transform active:scale-95">نعم، احذف</button>
             </div>
         </div>
     </div>
@@ -579,16 +633,16 @@
     <div id="print-badge-container" class="hidden"></div>
     <datalist id="centers-list"></datalist>
     <datalist id="markers-list"></datalist>
-    <div id="toast-container" class="fixed top-6 left-6 right-6 md:right-auto md:w-96 z-[800] flex flex-col gap-3 pointer-events-none"></div>
+    <div id="toast-container" class="fixed top-4 left-1/2 -translate-x-1/2 z-[800] flex flex-col gap-2 pointer-events-none w-[90%] max-w-sm"></div>
 
     <script>
         // State Initialization
         const state = {
-            centers: JSON.parse(localStorage.getItem('ems_v11_centers')) || [],
-            voters: JSON.parse(localStorage.getItem('ems_v11_voters')) || [],
-            markers: JSON.parse(localStorage.getItem('ems_v11_markers')) || [],
-            observers: JSON.parse(localStorage.getItem('ems_v11_observers')) || [],
-            settings: JSON.parse(localStorage.getItem('ems_v11_settings')) || { 
+            centers: JSON.parse(localStorage.getItem('ems_v12_centers')) || [],
+            voters: JSON.parse(localStorage.getItem('ems_v12_voters')) || [],
+            markers: JSON.parse(localStorage.getItem('ems_v12_markers')) || [],
+            observers: JSON.parse(localStorage.getItem('ems_v12_observers')) || [],
+            settings: JSON.parse(localStorage.getItem('ems_v12_settings')) || { 
                 gasUrl: 'https://script.google.com/macros/s/AKfycbxM8PcNcgPpWgq7tnHlQ75-dOP7KC6FVO54CyyTHf_JWOb3Y_1wcUjCjtai62-FbDLB/exec',
                 sheetUrl: ''
             }
@@ -599,34 +653,66 @@
         let chartVotersInst = null;
         let chartMarkersInst = null;
         let currentUserRole = 'admin'; 
+        let autoSyncInterval = null;
 
         document.addEventListener('DOMContentLoaded', () => {
             document.getElementById('setting-gas-url').value = state.settings.gasUrl || '';
             document.getElementById('setting-sheet-url').value = state.settings.sheetUrl || '';
         });
 
-        // Auth
+        // Authentication & Auto Fetch Logic
         function handleAuthLogin(e) {
             e.preventDefault();
             const pass = document.getElementById('auth-pass-input').value;
-            if (pass === 'admin123' || pass === 'admin') { loginSuccess('المدير العام', 'admin'); } 
-            else if (pass === 'entry123') { loginSuccess('مدخل بيانات', 'entry'); } 
-            else { showToast('كلمة المرور غير صحيحة، يرجى المحاولة', 'error'); }
+            const btn = e.target.querySelector('button[type="submit"]');
+            
+            btn.innerHTML = '<div class="loader loader-dark"></div>';
+            
+            setTimeout(() => {
+                if (pass === 'admin123' || pass === 'admin') { loginSuccess('مدير النظام', 'admin'); } 
+                else if (pass === 'entry123') { loginSuccess('مُدخل بيانات', 'entry'); } 
+                else { 
+                    showToast('بيانات الدخول غير صحيحة', 'error'); 
+                    btn.innerHTML = 'دخول للنظام <i class="fas fa-arrow-left"></i>';
+                }
+            }, 600); // Simulate network delay for UX
         }
         
         function loginSuccess(roleName, role) {
             currentUserRole = role;
-            document.getElementById('auth-screen').classList.add('hidden');
+            document.getElementById('auth-screen').classList.add('opacity-0', 'pointer-events-none');
+            setTimeout(() => document.getElementById('auth-screen').classList.add('hidden'), 500);
+            
             document.getElementById('app-wrapper').classList.remove('hidden');
             
             document.getElementById('user-role-name').textContent = roleName;
             const icon = document.getElementById('user-role-icon');
-            if(role === 'admin') { icon.innerHTML = '<i class="fas fa-user-tie"></i>'; icon.className = 'w-10 h-10 rounded-full bg-slate-800 text-slate-300 flex items-center justify-center font-bold text-sm'; }
-            else { icon.innerHTML = '<i class="fas fa-keyboard"></i>'; icon.className = 'w-10 h-10 rounded-full bg-emerald-900 text-emerald-400 flex items-center justify-center font-bold text-sm'; }
+            if(role === 'admin') { icon.innerHTML = '<i class="fas fa-shield-alt"></i>'; icon.className = 'w-10 h-10 rounded-xl bg-brand-100 text-brand-600 flex items-center justify-center text-sm'; }
+            else { icon.innerHTML = '<i class="fas fa-keyboard"></i>'; icon.className = 'w-10 h-10 rounded-xl bg-slate-100 text-slate-600 flex items-center justify-center text-sm'; }
             
             applyRolePermissions(role);
-            showToast(`أهلاً بك، تم الدخول كـ ${roleName}`, 'success');
+            
+            // Initialize basic local view first for speed
             initApp();
+            
+            // Trigger auto-fetch immediately after login
+            if(state.settings.gasUrl) {
+                showToast(`أهلاً بك.. جاري جلب أحدث البيانات من السحابة`, 'info');
+                syncDataFromCloud(true).then(() => {
+                    startAutoSync(); // Start interval polling after first success
+                });
+            } else {
+                showToast(`تم الدخول كـ ${roleName} (وضع محلي)`, 'success');
+            }
+        }
+
+        // Automatic Background Sync (Polling)
+        function startAutoSync() {
+            if(autoSyncInterval) clearInterval(autoSyncInterval);
+            // Sync every 5 minutes (300,000 ms) to not overload the GAS quota
+            autoSyncInterval = setInterval(() => {
+                syncDataFromCloud(true); // silent sync
+            }, 300000);
         }
 
         function applyRolePermissions(role) {
@@ -636,47 +722,53 @@
                 switchTab('voters', document.getElementById('mob-nav-voters'));
             } else {
                 adminEls.forEach(el => el.classList.remove('hidden'));
+                switchTab('dashboard', document.getElementById('nav-dashboard'));
             }
         }
 
         function lockSystem() {
+            if(autoSyncInterval) clearInterval(autoSyncInterval);
             document.getElementById('app-wrapper').classList.add('hidden');
-            document.getElementById('auth-screen').classList.remove('hidden');
+            const authScreen = document.getElementById('auth-screen');
+            authScreen.classList.remove('hidden', 'opacity-0', 'pointer-events-none');
             document.getElementById('auth-pass-input').value = '';
-        }
-
-        function openGoogleSheet() {
-            if(state.settings.sheetUrl && state.settings.sheetUrl.trim() !== '') {
-                window.open(state.settings.sheetUrl, '_blank');
-            } else {
-                showToast('لم يتم إضافة رابط جوجل شيت في الإعدادات بعد!', 'error');
-                toggleSettingsModal();
-            }
+            document.querySelector('#auth-screen button').innerHTML = 'دخول للنظام <i class="fas fa-arrow-left"></i>';
         }
 
         // Navigation
         function switchTab(tabId, el) {
             if (currentUserRole === 'entry' && (tabId === 'dashboard' || tabId === 'ai_analytics')) return; 
-            document.querySelectorAll('.mobile-nav-item, .nav-item').forEach(i => i.classList.remove('active', 'bg-enterprise-600', 'text-white', 'text-enterprise-600'));
-            document.querySelectorAll('.mobile-nav-item').forEach(i => i.classList.add('text-slate-400'));
-            document.querySelectorAll('.nav-item').forEach(i => i.classList.add('text-slate-400'));
             
+            // Reset active states
+            document.querySelectorAll('.mobile-nav-item, .nav-item').forEach(i => {
+                i.classList.remove('active', 'bg-brand-50', 'text-brand-700', 'text-brand-600');
+                if(i.classList.contains('nav-item')) i.classList.add('text-slate-600', 'hover:bg-slate-50', 'hover:text-brand-600');
+                if(i.classList.contains('mobile-nav-item')) i.classList.add('text-slate-400', 'hover:text-slate-600');
+            });
+            
+            // Set new active state
             if(el) {
                 el.classList.add('active');
-                if(el.classList.contains('nav-item')) { el.classList.remove('text-slate-400'); el.classList.add('bg-enterprise-600', 'text-white'); }
-                if(el.classList.contains('mobile-nav-item')) { el.classList.remove('text-slate-400'); el.classList.add('text-enterprise-600'); }
+                if(el.classList.contains('nav-item')) {
+                    el.classList.remove('text-slate-600', 'hover:bg-slate-50', 'hover:text-brand-600');
+                    el.classList.add('bg-brand-50', 'text-brand-700');
+                }
+                if(el.classList.contains('mobile-nav-item')) {
+                    el.classList.remove('text-slate-400', 'hover:text-slate-600');
+                    el.classList.add('text-brand-600');
+                }
             }
 
+            // Handle pane visibility
             document.querySelectorAll('.tab-pane').forEach(t => t.classList.remove('active'));
             document.getElementById(tabId).classList.add('active');
             
-            const titles = { dashboard: 'المؤشرات العامة', centers: 'مراكز الاقتراع', voters: 'سجل الناخبين الشامل', markers: 'المرتكزات الميدانية', observers: 'طاقم المراقبة', ai_analytics: 'الذكاء الاصطناعي'};
+            const titles = { dashboard: 'لوحة القيادة', centers: 'سجل المراكز', voters: 'قاعدة بيانات الناخبين', markers: 'خريطة المرتكزات', observers: 'فريق المراقبة', ai_analytics: 'المستشار الذكي' };
             document.getElementById('page-title').textContent = titles[tabId] || '';
             
             if(tabId === 'dashboard' && currentUserRole === 'admin') { updateDashboard(); initCharts(); }
         }
 
-        // App Logic
         function initApp() {
             renderAllData();
             if(currentUserRole === 'admin') { updateDashboard(); initCharts(); }
@@ -688,10 +780,11 @@
             document.getElementById('stat-markers').textContent = state.markers.length;
             document.getElementById('stat-observers').textContent = state.observers.length;
 
-            const target = state.centers.length * 50 || 100; 
+            const target = state.centers.length * 50 || 100; // Arbitrary target logic
             const progress = Math.min(100, Math.round((state.voters.length / target) * 100));
             document.getElementById('progress-bar-fill').style.width = `${progress}%`;
-            document.getElementById('progress-text-1').textContent = `تم تسجيل ${state.voters.length} ناخب`;
+            document.getElementById('progress-text-percent').textContent = `${progress}%`;
+            document.getElementById('progress-text-target').textContent = `الهدف: ${target} ناخب`;
         }
 
         function toggleSettingsModal() { document.getElementById('settings-modal').classList.toggle('active'); }
@@ -706,12 +799,9 @@
             document.getElementById(`form-${type}`).classList.remove('hidden');
             document.getElementById(`form-${type}`).reset();
 
-            const titles = { center: 'تحديث بيانات المركز', voter: 'تحديث سجل الناخب', marker: 'تحديث المرتكز', observer: 'تحديث بيانات المراقب' };
-            const titlesAdd = { center: 'إضافة مركز جديد', voter: 'إضافة ناخب جديد', marker: 'إضافة مرتكز جديد', observer: 'إضافة مراقب جديد' };
+            const titles = { center: 'تحديث بيانات المركز', voter: 'تعديل بيانات الناخب', marker: 'تحديث المرتكز', observer: 'تحديث بيانات المراقب' };
+            const titlesAdd = { center: 'إضافة مركز جديد', voter: 'تسجيل ناخب جديد', marker: 'إضافة مرتكز جديد', observer: 'تعيين مراقب جديد' };
             document.getElementById('modal-title').textContent = id ? titles[type] : titlesAdd[type];
-
-            const btn = document.getElementById(`btn-save-${type}`);
-            if (btn) btn.innerHTML = id ? '<i class="fas fa-save text-xl"></i> حفظ التعديلات' : '<i class="fas fa-plus-circle text-xl"></i> إضافة السجل';
 
             const centersList = document.getElementById('centers-list');
             const markersList = document.getElementById('markers-list');
@@ -726,12 +816,12 @@
         }
         function closeModal() { document.getElementById('unified-modal').classList.remove('active'); }
 
-        // Core Save / Cloud Integration
+        // Data Management
         async function saveEntity(e, type) {
             e.preventDefault();
             const btn = document.getElementById(`btn-save-${type}`);
             const originalHtml = btn.innerHTML;
-            btn.innerHTML = '<div class="spinner"></div> جاري المعالجة...';
+            btn.innerHTML = '<div class="loader"></div>';
             btn.disabled = true;
 
             try {
@@ -742,19 +832,16 @@
                     if(key !== 'id') data[key] = input.value.trim();
                 });
 
+                // Validation
                 if (data.voterId) {
-                    const checkList = [
-                        { arr: state.voters, name: 'الناخبين' },
-                        { arr: state.markers, name: 'المرتكزات' },
-                        { arr: state.observers, name: 'المراقبين' }
-                    ];
+                    const checkList = [ { arr: state.voters, name: 'الناخبين' }, { arr: state.markers, name: 'المرتكزات' }, { arr: state.observers, name: 'المراقبين' } ];
                     let conflict = null;
                     for (let group of checkList) {
                         const found = group.arr.find(x => x.voterId === data.voterId && x.id !== data.id);
                         if (found) { conflict = { name: found.name, type: group.name }; break; }
                     }
                     if (conflict) {
-                        showToast(`رقم الناخب متكرر! مسجل مسبقاً في (${conflict.type}) باسم: ${conflict.name}`, 'error');
+                        showToast(`رقم الناخب مستخدم مسبقاً في (${conflict.type}) باسم: ${conflict.name}`, 'error');
                         btn.innerHTML = originalHtml; btn.disabled = false;
                         return;
                     }
@@ -772,14 +859,14 @@
                 renderAllData();
                 if(currentUserRole === 'admin') { updateDashboard(); initCharts(); }
 
-                // Send to cloud automatically
-                sendToCloud('save', type, data); 
+                // Send to cloud asynchronously
+                sendToCloudAsync('save', type, data); 
 
-                showToast('تم حفظ السجل بنجاح', 'success');
+                showToast('تم حفظ البيانات بنجاح', 'success');
                 closeModal();
             } catch (err) {
                 console.error(err);
-                showToast('حدث خطأ أثناء الحفظ', 'error');
+                showToast('حدث خطأ غير متوقع', 'error');
             } finally {
                 btn.innerHTML = originalHtml;
                 btn.disabled = false;
@@ -794,47 +881,116 @@
                 renderAllData(); 
                 if(currentUserRole === 'admin') { updateDashboard(); initCharts(); }
                 
-                // Remove from cloud automatically
-                if(entity) sendToCloud('delete', type, entity);
+                // Remove from cloud
+                if(entity) sendToCloudAsync('delete', type, entity);
                 
                 showToast('تم حذف السجل', 'success');
             });
         }
 
-        // Direct Background Sync Function (Fire & Forget via standard POST)
-        function sendToCloud(action, type, data) {
+        // Silent async push to cloud (Fire & Forget)
+        function sendToCloudAsync(action, type, data) {
             if(!state.settings.gasUrl) return;
             try {
                 fetch(state.settings.gasUrl, {
                     method: 'POST',
                     body: JSON.stringify({ action, type, data }),
-                    headers: { 'Content-Type': 'text/plain' } // using text/plain to avoid preflight OPTIONS requests in GAS
-                }).catch(e => console.log('Network error on background sync', e));
-            } catch(e) {
-                console.error("Cloud Error: ", e);
-            }
+                    headers: { 'Content-Type': 'text/plain' } // avoids CORS preflight
+                }).catch(e => console.log('Background sync push failed quietly', e));
+            } catch(e) { /* ignore */ }
+        }
+
+        // Pull from cloud (JSONP for CORS bypass)
+        function syncDataFromCloud(silent = false) {
+            return new Promise((resolve, reject) => {
+                if(!state.settings.gasUrl) { 
+                    if(!silent) showToast('يتطلب إضافة رابط قاعدة البيانات في الإعدادات', 'error'); 
+                    return resolve(false); 
+                }
+                
+                const icon = document.getElementById('sync-icon');
+                if(icon) icon.classList.add('fa-spin', 'text-brand-500');
+                
+                // Add pulse to indicator if exists
+                const indicator = document.getElementById('sync-status');
+                if(indicator && silent) { indicator.classList.add('sync-pulse'); document.getElementById('last-sync-time').textContent = 'جاري التحديث...'; }
+
+                const cbName = 'jsonp_cb_' + Math.round(100000 * Math.random());
+                const script = document.createElement('script');
+                let timeoutId;
+
+                window[cbName] = (data) => { 
+                    clearTimeout(timeoutId); delete window[cbName]; if(script.parentNode) document.body.removeChild(script); 
+                    
+                    if(data && data.status === 'success') {
+                        let updated = false;
+                        if(data.centers && data.centers.length >= 0) { state.centers = data.centers; updated = true; }
+                        if(data.voters && data.voters.length >= 0) { state.voters = data.voters; updated = true; }
+                        if(data.markers && data.markers.length >= 0) { state.markers = data.markers; updated = true; }
+                        if(data.observers && data.observers.length >= 0) { state.observers = data.observers; updated = true; }
+                        
+                        if(updated) {
+                            saveDataLocally(); 
+                            renderAllData(); 
+                            if(currentUserRole === 'admin') { updateDashboard(); initCharts(); }
+                            
+                            if(!silent) showToast('تم مزامنة البيانات بنجاح', 'success');
+                            
+                            // Update last sync time
+                            if(indicator) {
+                                const d = new Date();
+                                document.getElementById('last-sync-time').textContent = d.getHours() + ':' + (d.getMinutes()<10?'0':'') + d.getMinutes();
+                            }
+                        }
+                    } else {
+                        if(!silent) showToast('رد غير متوقع من السحابة', 'error');
+                    }
+                    
+                    if(icon) icon.classList.remove('fa-spin', 'text-brand-500');
+                    if(indicator) indicator.classList.remove('sync-pulse');
+                    resolve(true); 
+                };
+
+                script.src = state.settings.gasUrl + (state.settings.gasUrl.includes('?') ? '&' : '?') + 'callback=' + cbName + '&t=' + Date.now();
+                
+                script.onerror = () => { 
+                    clearTimeout(timeoutId); delete window[cbName]; if(script.parentNode) document.body.removeChild(script); 
+                    if(!silent) showToast('فشل الاتصال بقاعدة البيانات', 'error');
+                    if(icon) icon.classList.remove('fa-spin', 'text-brand-500');
+                    if(indicator) { indicator.classList.remove('sync-pulse'); document.getElementById('last-sync-time').textContent = 'غير متصل'; }
+                    resolve(false); 
+                };
+                
+                document.body.appendChild(script);
+                timeoutId = setTimeout(() => { 
+                    delete window[cbName]; if(script.parentNode) document.body.removeChild(script); 
+                    if(!silent) showToast('انتهى وقت الاتصال (Timeout)', 'error');
+                    if(icon) icon.classList.remove('fa-spin', 'text-brand-500');
+                    if(indicator) { indicator.classList.remove('sync-pulse'); document.getElementById('last-sync-time').textContent = 'غير متصل'; }
+                    resolve(false); 
+                }, 15000); // 15s timeout
+            });
         }
 
         function saveDataLocally() {
-            localStorage.setItem('ems_v11_centers', JSON.stringify(state.centers));
-            localStorage.setItem('ems_v11_voters', JSON.stringify(state.voters));
-            localStorage.setItem('ems_v11_markers', JSON.stringify(state.markers));
-            localStorage.setItem('ems_v11_observers', JSON.stringify(state.observers));
+            localStorage.setItem('ems_v12_centers', JSON.stringify(state.centers));
+            localStorage.setItem('ems_v12_voters', JSON.stringify(state.voters));
+            localStorage.setItem('ems_v12_markers', JSON.stringify(state.markers));
+            localStorage.setItem('ems_v12_observers', JSON.stringify(state.observers));
         }
 
         function saveSettings(e) {
             e.preventDefault();
             state.settings.gasUrl = document.getElementById('setting-gas-url').value.trim();
             state.settings.sheetUrl = document.getElementById('setting-sheet-url').value.trim();
-            localStorage.setItem('ems_v11_settings', JSON.stringify(state.settings));
+            localStorage.setItem('ems_v12_settings', JSON.stringify(state.settings));
             toggleSettingsModal();
             showToast('تم حفظ الإعدادات بنجاح', 'success');
         }
 
-        // Rendering Data
         function renderAllData() {
             if (currentUserRole === 'entry') {
-                const lockHtml = `<tr><td colspan="6" class="text-center py-20 bg-slate-50/50"><div class="flex flex-col items-center gap-4"><i class="fas fa-lock text-6xl text-slate-300"></i><p class="text-slate-500 font-bold text-lg">وضع الإدخال نشط. البيانات مخفية للحماية.</p></div></td></tr>`;
+                const lockHtml = `<tr><td colspan="6" class="text-center py-16"><div class="flex flex-col items-center gap-3"><div class="w-16 h-16 rounded-full bg-slate-100 flex items-center justify-center text-slate-300 mb-2"><i class="fas fa-lock text-3xl"></i></div><p class="text-slate-500 font-bold text-sm">وضع إدخال البيانات فقط. السجلات محمية ومخفية.</p></div></td></tr>`;
                 document.getElementById('centers-tbody').innerHTML = lockHtml;
                 document.getElementById('markers-tbody').innerHTML = lockHtml;
                 document.getElementById('observers-tbody').innerHTML = lockHtml;
@@ -842,35 +998,55 @@
                 return;
             }
 
+            // Helper for action buttons
+            const actionBtns = (type, id) => `
+                <div class="flex items-center justify-center gap-1.5">
+                    <button onclick="openFormModal('${type}', '${id}')" class="w-8 h-8 rounded-lg bg-blue-50 text-blue-600 hover:bg-blue-100 transition-colors flex items-center justify-center"><i class="fas fa-pen text-xs"></i></button>
+                    <button onclick="deleteEntity('${type}', '${id}')" class="w-8 h-8 rounded-lg bg-rose-50 text-rose-600 hover:bg-rose-100 transition-colors flex items-center justify-center"><i class="fas fa-trash text-xs"></i></button>
+                </div>
+            `;
+
             // Centers
             document.getElementById('centers-tbody').innerHTML = state.centers.map(c => `
-                <tr class="hover:bg-blue-50/30 transition-colors">
-                    <td class="py-4 px-5 text-center"><div class="flex items-center justify-center gap-2"><button onclick="openFormModal('center', '${c.id}')" class="bg-blue-100 text-blue-700 p-2.5 rounded-xl hover:bg-blue-200 transition-colors"><i class="fas fa-edit text-lg"></i></button><button onclick="deleteEntity('center', '${c.id}')" class="bg-rose-100 text-rose-700 p-2.5 rounded-xl hover:bg-rose-200 transition-colors"><i class="fas fa-trash text-lg"></i></button></div></td>
-                    <td class="py-4 px-5 font-bold text-slate-800">${c.gov || ''}</td>
-                    <td class="py-4 px-5 text-slate-600"><span class="font-mono bg-slate-100 px-2 py-1 rounded-lg text-sm border border-slate-200">${c.regCode || '-'}</span> <span class="mr-2 font-bold">${c.regName || ''}</span></td>
-                    <td class="py-4 px-5 font-mono font-black text-blue-800 text-lg">${c.pollNum || '-'}</td>
-                    <td class="py-4 px-5 font-bold text-slate-900">${c.actualPollName || '-'}</td>
-                </tr>`).join('') || `<tr><td colspan="5" class="text-center py-12 text-slate-400 font-bold text-lg">لا توجد مراكز مسجلة.</td></tr>`;
+                <tr class="hover:bg-slate-50/50 transition-colors">
+                    <td class="py-3 px-4 text-center">${actionBtns('center', c.id)}</td>
+                    <td class="py-3 px-4 font-bold text-slate-700">${c.gov || ''} <span class="text-slate-400 font-normal text-xs mx-1">/</span> ${c.district || ''}</td>
+                    <td class="py-3 px-4"><div class="flex items-center gap-2"><span class="font-mono text-xs bg-slate-100 text-slate-600 px-1.5 py-0.5 rounded border border-slate-200">${c.regCode || '-'}</span> <span class="text-slate-600">${c.regName || ''}</span></div></td>
+                    <td class="py-3 px-4 font-mono font-bold text-brand-700">${c.pollNum || '-'}</td>
+                    <td class="py-3 px-4 font-bold text-slate-800">${c.actualPollName || '-'}</td>
+                </tr>`).join('') || `<tr><td colspan="5" class="text-center py-12 text-slate-400 font-medium text-sm">القائمة فارغة.</td></tr>`;
 
             // Markers
             document.getElementById('markers-tbody').innerHTML = state.markers.map(m => {
                 const vCount = state.voters.filter(v => v.marker === m.name).length;
                 return `
-                <tr class="hover:bg-purple-50/30 transition-colors">
-                    <td class="py-4 px-5 text-center"><div class="flex items-center justify-center gap-2"><button onclick="printBadge('${m.name}', 'مرتكز', '', '${m.phone}', '${m.voterId}')" class="bg-slate-100 text-slate-700 p-2.5 rounded-xl hover:bg-slate-200 transition-colors"><i class="fas fa-id-badge text-lg"></i></button><button onclick="sendWhatsApp('${m.phone}', '${m.name}')" class="bg-emerald-100 text-emerald-700 p-2.5 rounded-xl hover:bg-emerald-200 transition-colors"><i class="fab fa-whatsapp text-lg"></i></button><button onclick="openFormModal('marker', '${m.id}')" class="bg-blue-100 text-blue-700 p-2.5 rounded-xl hover:bg-blue-200 transition-colors"><i class="fas fa-edit text-lg"></i></button><button onclick="deleteEntity('marker', '${m.id}')" class="bg-rose-100 text-rose-700 p-2.5 rounded-xl hover:bg-rose-200 transition-colors"><i class="fas fa-trash text-lg"></i></button></div></td>
-                    <td class="py-4 px-5 font-black text-slate-800 text-lg">${m.name}</td>
-                    <td class="py-4 px-5 text-sm"><div class="font-mono font-bold tracking-widest text-slate-600" dir="ltr">${m.phone || '-'}</div><div class="font-mono font-black tracking-widest text-emerald-600 mt-1">${m.voterId || '-'}</div></td>
-                    <td class="py-4 px-5 text-center"><span class="bg-purple-100 text-purple-900 border border-purple-200 w-10 h-10 inline-flex items-center justify-center rounded-xl font-black text-lg">${vCount}</span></td>
-                </tr>`}).join('') || `<tr><td colspan="4" class="text-center py-12 text-slate-400 font-bold text-lg">لا توجد مرتكزات.</td></tr>`;
+                <tr class="hover:bg-slate-50/50 transition-colors">
+                    <td class="py-3 px-4 text-center">
+                        <div class="flex items-center justify-center gap-1.5">
+                            <button onclick="printBadge('${m.name}', 'مرتكز تنظيمي', '', '${m.phone}', '${m.voterId}')" class="w-8 h-8 rounded-lg bg-slate-100 text-slate-600 hover:bg-slate-200 transition-colors flex items-center justify-center"><i class="fas fa-id-badge text-xs"></i></button>
+                            <button onclick="sendWhatsApp('${m.phone}', '${m.name}')" class="w-8 h-8 rounded-lg bg-emerald-50 text-emerald-600 hover:bg-emerald-100 transition-colors flex items-center justify-center"><i class="fab fa-whatsapp text-sm"></i></button>
+                            ${actionBtns('marker', m.id).replace('<div class="flex items-center justify-center gap-1.5">', '').replace('</div>', '')}
+                        </div>
+                    </td>
+                    <td class="py-3 px-4 font-bold text-slate-800">${m.name}</td>
+                    <td class="py-3 px-4"><div class="text-xs font-mono text-slate-500 mb-0.5" dir="ltr"><i class="fas fa-phone-alt text-[10px] mr-1"></i>${m.phone || '-'}</div><div class="text-xs font-mono font-bold text-emerald-600" dir="ltr"><i class="fas fa-fingerprint text-[10px] mr-1"></i>${m.voterId || '-'}</div></td>
+                    <td class="py-3 px-4 text-center"><span class="inline-flex items-center justify-center min-w-[2rem] px-2 h-7 bg-purple-50 text-purple-700 border border-purple-100 rounded-md font-bold text-xs">${vCount}</span></td>
+                </tr>`}).join('') || `<tr><td colspan="4" class="text-center py-12 text-slate-400 font-medium text-sm">القائمة فارغة.</td></tr>`;
 
             // Observers
             document.getElementById('observers-tbody').innerHTML = state.observers.map(o => `
-                <tr class="hover:bg-rose-50/30 transition-colors">
-                    <td class="py-4 px-5 text-center"><div class="flex items-center justify-center gap-2"><button onclick="printBadge('${o.name}', 'مراقب عام', '${o.center}', '${o.phone}', '${o.voterId}')" class="bg-slate-100 text-slate-700 p-2.5 rounded-xl hover:bg-slate-200 transition-colors"><i class="fas fa-id-badge text-lg"></i></button><button onclick="sendWhatsApp('${o.phone}', '${o.name}')" class="bg-emerald-100 text-emerald-700 p-2.5 rounded-xl hover:bg-emerald-200 transition-colors"><i class="fab fa-whatsapp text-lg"></i></button><button onclick="openFormModal('observer', '${o.id}')" class="bg-blue-100 text-blue-700 p-2.5 rounded-xl hover:bg-blue-200 transition-colors"><i class="fas fa-edit text-lg"></i></button><button onclick="deleteEntity('observer', '${o.id}')" class="bg-rose-100 text-rose-700 p-2.5 rounded-xl hover:bg-rose-200 transition-colors"><i class="fas fa-trash text-lg"></i></button></div></td>
-                    <td class="py-4 px-5 font-black text-slate-800 text-lg">${o.name}</td>
-                    <td class="py-4 px-5 text-sm"><div class="font-mono font-bold tracking-widest text-slate-600" dir="ltr">${o.phone || '-'}</div><div class="font-mono font-black tracking-widest text-emerald-600 mt-1">${o.voterId || '-'}</div></td>
-                    <td class="py-4 px-5 font-bold text-rose-800">${o.center || '-'}</td>
-                </tr>`).join('') || `<tr><td colspan="4" class="text-center py-12 text-slate-400 font-bold text-lg">لا يوجد مراقبين.</td></tr>`;
+                <tr class="hover:bg-slate-50/50 transition-colors">
+                    <td class="py-3 px-4 text-center">
+                        <div class="flex items-center justify-center gap-1.5">
+                            <button onclick="printBadge('${o.name}', 'مراقب سياسي', '${o.center}', '${o.phone}', '${o.voterId}')" class="w-8 h-8 rounded-lg bg-slate-100 text-slate-600 hover:bg-slate-200 transition-colors flex items-center justify-center"><i class="fas fa-id-badge text-xs"></i></button>
+                            <button onclick="sendWhatsApp('${o.phone}', '${o.name}')" class="w-8 h-8 rounded-lg bg-emerald-50 text-emerald-600 hover:bg-emerald-100 transition-colors flex items-center justify-center"><i class="fab fa-whatsapp text-sm"></i></button>
+                            ${actionBtns('observer', o.id).replace('<div class="flex items-center justify-center gap-1.5">', '').replace('</div>', '')}
+                        </div>
+                    </td>
+                    <td class="py-3 px-4 font-bold text-slate-800">${o.name}</td>
+                    <td class="py-3 px-4"><div class="text-xs font-mono text-slate-500 mb-0.5" dir="ltr"><i class="fas fa-phone-alt text-[10px] mr-1"></i>${o.phone || '-'}</div><div class="text-xs font-mono font-bold text-emerald-600" dir="ltr"><i class="fas fa-fingerprint text-[10px] mr-1"></i>${o.voterId || '-'}</div></td>
+                    <td class="py-3 px-4"><span class="text-xs font-bold text-rose-700 bg-rose-50 px-2 py-1 rounded-md border border-rose-100">${o.center || '-'}</span></td>
+                </tr>`).join('') || `<tr><td colspan="4" class="text-center py-12 text-slate-400 font-medium text-sm">القائمة فارغة.</td></tr>`;
 
             filterVoters();
         }
@@ -881,31 +1057,38 @@
             const filtered = state.voters.filter(v => (v.name||'').toLowerCase().includes(term) || (v.voterId||'').includes(term) || (v.phone||'').includes(term));
             
             document.getElementById('voters-tbody').innerHTML = filtered.map(v => `
-                <tr class="hover:bg-emerald-50/30 transition-colors">
-                    <td class="py-4 px-5 text-center"><div class="flex items-center justify-center gap-2"><button onclick="sendWhatsApp('${v.phone}', '${v.name}')" class="bg-emerald-100 text-emerald-700 p-2.5 rounded-xl hover:bg-emerald-200 transition-colors"><i class="fab fa-whatsapp text-lg"></i></button><button onclick="openFormModal('voter', '${v.id}')" class="bg-blue-100 text-blue-700 p-2.5 rounded-xl hover:bg-blue-200 transition-colors"><i class="fas fa-edit text-lg"></i></button><button onclick="deleteEntity('voter', '${v.id}')" class="bg-rose-100 text-rose-700 p-2.5 rounded-xl hover:bg-rose-200 transition-colors"><i class="fas fa-trash text-lg"></i></button></div></td>
-                    <td class="py-4 px-5 font-black text-slate-800 text-lg">${v.name}</td>
-                    <td class="py-4 px-5 text-sm"><div class="font-mono font-black tracking-widest text-emerald-600 text-lg">${v.voterId || '-'}</div><div class="font-mono font-bold tracking-widest text-slate-500 mt-1" dir="ltr">${v.phone || '-'}</div></td>
-                    <td class="py-4 px-5"><span class="bg-blue-50 text-blue-800 border border-blue-200 px-3 py-1.5 rounded-lg text-sm font-bold shadow-sm">${v.center || '-'}</span></td>
-                    <td class="py-4 px-5"><span class="bg-purple-50 text-purple-800 border border-purple-200 px-3 py-1.5 rounded-lg text-sm font-bold shadow-sm">${v.marker || '-'}</span></td>
-                </tr>`).join('') || `<tr><td colspan="5" class="text-center py-12 text-slate-400 font-bold text-lg">لا توجد نتائج بحث.</td></tr>`;
+                <tr class="hover:bg-slate-50/50 transition-colors">
+                    <td class="py-3 px-4 text-center">
+                        <div class="flex items-center justify-center gap-1.5">
+                            <button onclick="sendWhatsApp('${v.phone}', '${v.name}')" class="w-8 h-8 rounded-lg bg-emerald-50 text-emerald-600 hover:bg-emerald-100 transition-colors flex items-center justify-center"><i class="fab fa-whatsapp text-sm"></i></button>
+                            <button onclick="openFormModal('voter', '${v.id}')" class="w-8 h-8 rounded-lg bg-blue-50 text-blue-600 hover:bg-blue-100 transition-colors flex items-center justify-center"><i class="fas fa-pen text-xs"></i></button>
+                            <button onclick="deleteEntity('voter', '${v.id}')" class="w-8 h-8 rounded-lg bg-rose-50 text-rose-600 hover:bg-rose-100 transition-colors flex items-center justify-center"><i class="fas fa-trash text-xs"></i></button>
+                        </div>
+                    </td>
+                    <td class="py-3 px-4 font-bold text-slate-800">${v.name}</td>
+                    <td class="py-3 px-4"><div class="text-xs font-mono font-bold text-emerald-600 mb-0.5" dir="ltr">${v.voterId || '-'}</div><div class="text-xs font-mono text-slate-500" dir="ltr">${v.phone || '-'}</div></td>
+                    <td class="py-3 px-4"><span class="text-xs font-medium text-slate-700 max-w-[150px] truncate inline-block" title="${v.center || '-'}">${v.center || '-'}</span></td>
+                    <td class="py-3 px-4"><span class="text-xs font-medium text-purple-700 bg-purple-50 px-2 py-1 rounded border border-purple-100">${v.marker || '-'}</span></td>
+                </tr>`).join('') || `<tr><td colspan="5" class="text-center py-12 text-slate-400 font-medium text-sm">لا توجد بيانات.</td></tr>`;
         }
 
+        // Utilities & Charting
         function printBadge(name, role, center, phone, voterId) {
             const container = document.getElementById('print-badge-container');
             container.innerHTML = `
                 <div class="print-badge">
-                    <div style="text-align: center; margin-bottom: 15px;">
-                        <h2 style="margin:0; font-size: 20px; font-weight: 900; color: #1e293b;">المنظومة الانتخابية</h2>
-                        <span style="font-size: 14px; font-weight: bold; color: #64748b; background: #f1f5f9; padding: 4px 12px; border-radius: 12px; display: inline-block; margin-top: 5px;">هوية تعريف رسمية</span>
+                    <div style="text-align: center; margin-bottom: 12px;">
+                        <h2 style="margin:0; font-size: 18px; font-weight: 800; color: #0f172a; font-family: 'Alexandria', sans-serif;">اللجنة التنظيمية</h2>
+                        <span style="font-size: 11px; font-weight: bold; color: #64748b; background: #f8fafc; border: 1px solid #e2e8f0; padding: 2px 10px; border-radius: 4px; display: inline-block; margin-top: 4px;">هوية تفويض</span>
                     </div>
-                    <div style="margin-top: 20px; text-align: right;">
-                        <p style="font-size: 11px; color: #64748b; margin: 0 0 2px 0;">الاسم الثلاثي</p><h3 style="margin: 0 0 12px 0; font-size: 18px; font-weight: 900;">${name}</h3>
-                        <p style="font-size: 11px; color: #64748b; margin: 0 0 2px 0;">الصفة</p><h3 style="margin: 0 0 12px 0; font-size: 16px; color: #7c3aed; font-weight: 900;">${role}</h3>
-                        <p style="font-size: 11px; color: #64748b; margin: 0 0 2px 0;">النطاق المكاني</p><h3 style="margin: 0 0 12px 0; font-size: 14px; font-weight: 900;">${center || 'نطاق عام'}</h3>
+                    <div style="margin-top: 15px; text-align: right; padding: 0 10px;">
+                        <p style="font-size: 10px; color: #94a3b8; margin: 0 0 2px 0;">الاسم الثلاثي</p><h3 style="margin: 0 0 10px 0; font-size: 16px; font-weight: 800;">${name}</h3>
+                        <p style="font-size: 10px; color: #94a3b8; margin: 0 0 2px 0;">الصفة التنظيمية</p><h3 style="margin: 0 0 10px 0; font-size: 14px; color: #0d9488; font-weight: 800;">${role}</h3>
+                        <p style="font-size: 10px; color: #94a3b8; margin: 0 0 2px 0;">نطاق العمل</p><h3 style="margin: 0 0 10px 0; font-size: 12px; font-weight: 700; color: #475569;">${center || 'نطاق عام'}</h3>
                     </div>
-                    <div style="position: absolute; bottom: 15px; left: 15px; right: 15px; border-top: 2px dashed #e2e8f0; padding-top: 10px; display: flex; justify-content: space-between; align-items: center;">
-                        <span style="font-size: 12px; font-family: monospace; font-weight: bold;">هاتف: <span dir="ltr">${phone || '---'}</span></span>
-                        <span style="font-size: 12px; font-family: monospace; font-weight: bold; background: #ecfdf5; padding: 3px 8px; border-radius: 6px; border: 1px solid #d1fae5; color: #065f46;">ر.ن: ${voterId || '---'}</span>
+                    <div style="position: absolute; bottom: 10px; left: 10px; right: 10px; border-top: 1px dashed #cbd5e1; padding-top: 8px; display: flex; justify-content: space-between; align-items: center;">
+                        <span style="font-size: 10px; font-family: monospace; font-weight: bold; color:#475569;"><span dir="ltr">${phone || '---'}</span> :Tel</span>
+                        <span style="font-size: 10px; font-family: monospace; font-weight: bold; background: #f0fdf4; padding: 2px 6px; border-radius: 4px; border: 1px solid #bbf7d0; color: #166534;">ID: ${voterId || '---'}</span>
                     </div>
                 </div>
             `;
@@ -915,24 +1098,29 @@
         function showToast(message, type = 'success') {
             const container = document.getElementById('toast-container');
             const toast = document.createElement('div');
-            const bg = type === 'success' ? 'border-emerald-500 bg-emerald-50 text-emerald-900' : (type === 'error' ? 'border-rose-500 bg-rose-50 text-rose-900' : 'border-blue-500 bg-blue-50 text-blue-900');
-            const icon = type === 'success' ? 'fa-check-circle' : (type === 'error' ? 'fa-exclamation-circle' : 'fa-info-circle');
-            toast.className = `flex items-center gap-3 p-4 border-r-4 rounded-xl shadow-lg pointer-events-auto transform transition-all duration-300 translate-y-0 opacity-100 ${bg}`;
-            toast.innerHTML = `<i class="fas ${icon} text-2xl"></i><p class="font-bold text-base">${message}</p>`;
-            container.appendChild(toast);
-            setTimeout(() => { toast.classList.add('opacity-0', 'translate-y-2'); setTimeout(() => toast.remove(), 300); }, 4000);
+            const bgClass = type === 'success' ? 'bg-emerald-600' : (type === 'error' ? 'bg-rose-600' : 'bg-slate-800');
+            const icon = type === 'success' ? 'fa-check' : (type === 'error' ? 'fa-exclamation' : 'fa-info');
+            
+            toast.className = `flex items-center gap-3 p-3.5 rounded-xl shadow-lg pointer-events-auto transform transition-all duration-300 translate-y-0 opacity-100 ${bgClass} text-white`;
+            toast.innerHTML = `<div class="w-6 h-6 rounded-full bg-white/20 flex items-center justify-center flex-shrink-0"><i class="fas ${icon} text-xs"></i></div><p class="font-bold text-sm tracking-wide">${message}</p>`;
+            
+            // Insert at top
+            if (container.firstChild) container.insertBefore(toast, container.firstChild);
+            else container.appendChild(toast);
+
+            setTimeout(() => { toast.classList.add('opacity-0', '-translate-y-2'); setTimeout(() => toast.remove(), 300); }, 3500);
         }
 
         function sendWhatsApp(phone, name) {
-            if(!phone) { showToast('عذراً، لا يوجد رقم هاتف مسجل', 'error'); return; }
+            if(!phone) { showToast('لا يتوفر رقم هاتف', 'error'); return; }
             let cp = phone.toString().replace(/\D/g, '');
             if(cp.startsWith('0')) cp = '964' + cp.substring(1); else if(!cp.startsWith('964')) cp = '964' + cp;
-            window.open(`https://wa.me/${cp}?text=${encodeURIComponent(`مرحباً أستاذ ${name}، بخصوص العملية الانتخابية...`)}`, '_blank');
+            window.open(`https://wa.me/${cp}?text=${encodeURIComponent(`تحية طيبة أستاذ ${name}،`)}`, '_blank');
         }
 
         async function handleExcelImport(e, type) {
             const file = e.target.files[0]; if(!file) return;
-            showToast('جاري قراءة الملف...', 'info');
+            showToast('جاري التحليل...', 'info');
             const reader = new FileReader();
             reader.onload = async function(e) {
                 try {
@@ -942,7 +1130,7 @@
                     for(const row of json) {
                         const id = 'ID_' + Date.now() + Math.floor(Math.random()*1000) + added;
                         const vId = (row['رقم الناخب']||'').toString().trim();
-                        if(vId && [...state.voters, ...state.markers, ...state.observers].find(x => x.voterId === vId)) continue; // تخطي المتكرر
+                        if(vId && [...state.voters, ...state.markers, ...state.observers].find(x => x.voterId === vId)) continue; 
                         
                         if(type === 'voters' && (row['الاسم']||row['اسم الناخب'])) { state.voters.push({ id, name: row['الاسم']||row['اسم الناخب'], voterId: vId, phone: row['الهاتف']||'', center: row['المركز']||'', marker: row['المرتكز']||'', address: row['العنوان']||'' }); added++; }
                         if(type === 'markers' && (row['الاسم']||row['اسم المرتكز'])) { state.markers.push({ id, name: row['الاسم']||row['اسم المرتكز'], phone: row['الهاتف']||'', voterId: vId, address: row['العنوان']||'' }); added++; }
@@ -950,54 +1138,34 @@
                         if(type === 'centers' && (row['اسم المركز']||row['اسم مركز التسجيل'])) {
                             const pollNum = (row['رقم الاقتراع']||'').toString();
                             if(!state.centers.find(c => c.pollNum === pollNum)) {
-                                state.centers.push({ id, gov: row['المحافظة']||'', district: row['القضاء']||'', subDistrict: row['الناحية']||'', regCode: row['رقم التسجيل']||'', regName: row['اسم مركز التسجيل']||'', pollNum, actualPollName: row['اسم المركز']||row['المركز الفعلي']||'', actualPollAddress: row['العنوان']||'' }); added++;
+                                state.centers.push({ id, gov: row['المحافظة']||'', district: row['القضاء']||'', regCode: row['رقم التسجيل']||'', regName: row['اسم مركز التسجيل']||'', pollNum, actualPollName: row['اسم المركز']||row['المركز الفعلي']||'' }); added++;
                             }
                         }
                     }
                     saveDataLocally(); renderAllData(); 
                     if(currentUserRole === 'admin') { updateDashboard(); initCharts(); }
                     
-                    showToast(`تم استيراد ${added} سجل. جاري الرفع للسحابة...`, 'success');
+                    showToast(`تم استيراد ${added} سجل. سيتم الرفع تلقائياً.`, 'success');
+                    sendToCloudAsync('bulk_save_all', 'all', { centers: state.centers, voters: state.voters, markers: state.markers, observers: state.observers });
                     
-                    // رفع مباشر وتلقائي للسحابة بعد الاستيراد
-                    await uploadAllToCloud(true);
-                    
-                } catch(err) { console.error(err); showToast('تأكد من تنسيق ملف الإكسل (القالب).', 'error'); }
+                } catch(err) { console.error(err); showToast('تأكد من تنسيق الملف المطابق للقالب.', 'error'); }
             };
             reader.readAsArrayBuffer(file);
-            e.target.value = ''; // Reset file input
+            e.target.value = ''; 
         }
 
         function exportToExcel(type, fileName) {
-            if(state[type].length === 0) { showToast('لا توجد بيانات للتصدير', 'error'); return; }
+            if(state[type].length === 0) { showToast('لا توجد بيانات', 'error'); return; }
             const ws = XLSX.utils.json_to_sheet(state[type]);
             const wb = XLSX.utils.book_new();
             XLSX.utils.book_append_sheet(wb, ws, "Data");
             XLSX.writeFile(wb, `${fileName}_${new Date().toISOString().split('T')[0]}.xlsx`);
         }
 
-        function downloadTemplate(type) {
-            const headersMap = {
-                centers: ['المحافظة', 'القضاء', 'الناحية', 'رقم التسجيل', 'اسم مركز التسجيل', 'رقم الاقتراع', 'المركز الفعلي', 'العنوان'],
-                voters: ['الاسم', 'رقم الناخب', 'الهاتف', 'المركز', 'المرتكز', 'العنوان'],
-                markers: ['الاسم', 'الهاتف', 'رقم الناخب', 'العنوان'],
-                observers: ['الاسم', 'الهاتف', 'رقم الناخب', 'المركز', 'العنوان']
-            };
-            const fileNames = { centers: 'قالب_المراكز', voters: 'قالب_الناخبين', markers: 'قالب_المرتكزات', observers: 'قالب_المراقبين' };
-            if (!headersMap[type]) return;
-            const wsData = [headersMap[type]];
-            const ws = XLSX.utils.aoa_to_sheet(wsData);
-            ws['!cols'] = headersMap[type].map(() => ({wch: 25}));
-            const wb = XLSX.utils.book_new();
-            XLSX.utils.book_append_sheet(wb, ws, "Template");
-            XLSX.writeFile(wb, `${fileNames[type]}.xlsx`);
-            showToast('تم تحميل القالب بنجاح', 'success');
-        }
-
         function exportBackup() {
             const data = JSON.stringify({ centers: state.centers, voters: state.voters, markers: state.markers, observers: state.observers });
             const blob = new Blob([data], { type: "application/json" });
-            const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `Backup_${new Date().getTime()}.json`;
+            const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `EMS_Backup_${new Date().toISOString().split('T')[0]}.json`;
             document.body.appendChild(a); a.click(); document.body.removeChild(a);
         }
 
@@ -1007,96 +1175,39 @@
             if(chartMarkersInst) chartMarkersInst.destroy();
 
             Chart.defaults.font.family = 'Tajawal';
-            Chart.defaults.color = '#64748b';
+            Chart.defaults.color = '#94a3b8';
 
-            const cCounts = {}; state.voters.forEach(v => { cCounts[v.center||'بدون تحديد'] = (cCounts[v.center||'بدون تحديد']||0)+1; });
+            const cCounts = {}; state.voters.forEach(v => { cCounts[v.center||'غير محدد'] = (cCounts[v.center||'غير محدد']||0)+1; });
             chartVotersInst = new Chart(document.getElementById('chartVotersByCenter').getContext('2d'), { 
                 type: 'bar', 
-                data: { labels: Object.keys(cCounts).length?Object.keys(cCounts):['لايوجد'], datasets: [{ data: Object.values(cCounts).length?Object.values(cCounts):[0], backgroundColor: '#4f46e5', borderRadius: 8 }] }, 
-                options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true, grid: { borderDash: [4, 4] } }, x: { grid: { display: false } } } } 
+                data: { labels: Object.keys(cCounts).length?Object.keys(cCounts):['فارغ'], datasets: [{ data: Object.values(cCounts).length?Object.values(cCounts):[0], backgroundColor: '#0d9488', borderRadius: 4, barThickness: 24 }] }, 
+                options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true, grid: { borderDash: [2, 4], color: '#f1f5f9' } }, x: { grid: { display: false }, ticks: { maxRotation: 45, minRotation: 45 } } } } 
             });
 
             const mCounts = {}; state.markers.forEach(m => { mCounts[m.name] = state.voters.filter(v => v.marker === m.name).length; });
             chartMarkersInst = new Chart(document.getElementById('chartMarkersPerf').getContext('2d'), { 
                 type: 'doughnut', 
-                data: { labels: Object.keys(mCounts).length?Object.keys(mCounts):['لايوجد'], datasets: [{ data: Object.values(mCounts).length?Object.values(mCounts):[1], backgroundColor: ['#7c3aed', '#10b981', '#f59e0b', '#ec4899', '#3b82f6', '#f43f5e'] }] }, 
-                options: { responsive: true, maintainAspectRatio: false, cutout: '70%', plugins: { legend: { position: 'left' } } } 
+                data: { labels: Object.keys(mCounts).length?Object.keys(mCounts):['فارغ'], datasets: [{ data: Object.values(mCounts).length?Object.values(mCounts):[1], backgroundColor: ['#0d9488', '#4f46e5', '#e11d48', '#f59e0b', '#0ea5e9'], borderWidth: 0 }] }, 
+                options: { responsive: true, maintainAspectRatio: false, cutout: '75%', plugins: { legend: { position: 'right', labels: { boxWidth: 10, usePointStyle: true } } } } 
             });
-        }
-
-        // Upload everything to Google Sheet (Bulk)
-        async function uploadAllToCloud(silent = false) {
-            if(!state.settings.gasUrl) return;
-            const btn = document.getElementById('btn-upload-cloud'); 
-            const orig = btn ? btn.innerHTML : '';
-            if(btn) { btn.innerHTML = '<div class="spinner spinner-dark"></div> جاري الرفع...'; btn.disabled = true; }
-            
-            try {
-                await fetch(state.settings.gasUrl, { 
-                    method: 'POST', 
-                    body: JSON.stringify({ action: 'bulk_save_all', data: { centers: state.centers, voters: state.voters, markers: state.markers, observers: state.observers } }),
-                    headers: { 'Content-Type': 'text/plain' }
-                });
-                if(!silent) { showToast('تم رفع كافة البيانات للسحابة بنجاح', 'success'); toggleSettingsModal(); }
-            } catch(e) { 
-                if(!silent) showToast('حدث خطأ في الاتصال، لكن البيانات محفوظة بجهازك.', 'error'); 
-            } finally { 
-                if(btn) { btn.innerHTML = orig; btn.disabled = false; } 
-            }
-        }
-
-        // Sync from Google Sheet to Local
-        async function syncDataFromCloud() {
-            if(!state.settings.gasUrl) { showToast('أدخل الرابط في الإعدادات أولاً', 'error'); return; }
-            const icon = document.getElementById('sync-icon'); if(icon) icon.classList.add('fa-spin');
-            showToast('جاري الجلب الشامل للبيانات من السحابة...', 'info');
-
-            try {
-                const result = await new Promise((resolve, reject) => {
-                    const cbName = 'jsonp_cb_' + Math.round(100000 * Math.random());
-                    const script = document.createElement('script');
-                    let timeoutId;
-                    window[cbName] = (data) => { clearTimeout(timeoutId); delete window[cbName]; if(script.parentNode) document.body.removeChild(script); resolve(data); };
-                    script.src = state.settings.gasUrl + (state.settings.gasUrl.includes('?') ? '&' : '?') + 'callback=' + cbName;
-                    script.onerror = () => { clearTimeout(timeoutId); delete window[cbName]; if(script.parentNode) document.body.removeChild(script); reject(new Error('Network error')); };
-                    document.body.appendChild(script);
-                    timeoutId = setTimeout(() => { delete window[cbName]; if(script.parentNode) document.body.removeChild(script); reject(new Error('Timeout')); }, 25000); // 25s timeout
-                });
-
-                if(result && result.status === 'success') {
-                    if(result.centers && result.centers.length > 0) state.centers = result.centers;
-                    if(result.voters && result.voters.length > 0) state.voters = result.voters;
-                    if(result.markers && result.markers.length > 0) state.markers = result.markers;
-                    if(result.observers && result.observers.length > 0) state.observers = result.observers;
-                    
-                    saveDataLocally(); 
-                    renderAllData(); 
-                    if(currentUserRole === 'admin') { updateDashboard(); initCharts(); }
-                    showToast('اكتملت المزامنة بنجاح، بياناتك محدثة!', 'success');
-                }
-            } catch (err) { 
-                console.error(err);
-                showToast('لم نتمكن من الجلب. تحقق من الرابط أو اتصال الإنترنت.', 'error'); 
-            } finally { 
-                if(icon) icon.classList.remove('fa-spin'); 
-            }
         }
 
         function generateAiInsights() {
             const box = document.getElementById('ai-output-box');
-            box.innerHTML = '<div class="flex flex-col items-center justify-center gap-4"><div class="spinner spinner-dark w-10 h-10 border-4"></div><p class="font-bold text-enterprise-700 text-lg">جاري تحليل البيانات...</p></div>';
+            box.innerHTML = '<div class="flex flex-col items-center justify-center gap-3"><div class="loader loader-dark border-4 w-8 h-8"></div><p class="font-bold text-accent-600 text-sm">جاري معالجة المعطيات...</p></div>';
             setTimeout(() => {
                 const emptyCenters = state.centers.length - (new Set(state.voters.map(v=>v.center)).size);
+                const avgVoters = state.markers.length > 0 ? Math.round(state.voters.length / state.markers.length) : 0;
+                
                 box.innerHTML = `
-                <div class="text-right w-full bg-slate-50 p-6 rounded-2xl border border-slate-200">
-                    <h4 class="font-black text-xl text-enterprise-900 mb-4 flex items-center gap-2"><i class="fas fa-check-circle text-emerald-500"></i> الخلاصة الاستراتيجية</h4>
-                    <ul class="space-y-4 text-base font-bold text-slate-700">
-                        <li class="flex items-start gap-3"><i class="fas fa-chart-line text-blue-500 mt-1 text-xl"></i> تم تغطية جزء من المراكز، ويوجد <strong>${emptyCenters}</strong> مركز بدون أي ناخب مسجل، يرجى توجيه المرتكزات نحوها.</li>
-                        <li class="flex items-start gap-3"><i class="fas fa-users text-purple-500 mt-1 text-xl"></i> لديك <strong>${state.markers.length}</strong> مرتكز ميداني فاعل، ومتوسط ناخبيهم يتطلب تكثيف حملات الدعم.</li>
-                        <li class="flex items-start gap-3"><i class="fas fa-shield-alt text-rose-500 mt-1 text-xl"></i> قوة المراقبة الحالية هي <strong>${state.observers.length}</strong> مراقب. يتوجب توزيعهم فوراً على المراكز الأقل دعماً.</li>
+                <div class="text-right w-full">
+                    <ul class="space-y-4 text-sm font-medium text-slate-700">
+                        <li class="flex gap-3 bg-white p-4 rounded-xl border border-slate-100 shadow-sm"><i class="fas fa-exclamation-circle text-rose-500 mt-0.5"></i> <span>تم اكتشاف <strong>${emptyCenters}</strong> مركز اقتراع شاغر تماماً من الناخبين. يوصى بتوجيه المرتكزات لاستهداف هذه المراكز لضمان التغطية الشاملة.</span></li>
+                        <li class="flex gap-3 bg-white p-4 rounded-xl border border-slate-100 shadow-sm"><i class="fas fa-chart-bar text-brand-500 mt-0.5"></i> <span>معدل الأداء الحالي للمرتكزات هو <strong>${avgVoters}</strong> ناخب لكل مرتكز. النسبة تتطلب تحفيزاً إضافياً للوصول للهدف الاستراتيجي.</span></li>
+                        <li class="flex gap-3 bg-white p-4 rounded-xl border border-slate-100 shadow-sm"><i class="fas fa-shield-alt text-purple-500 mt-0.5"></i> <span>يتوفر <strong>${state.observers.length}</strong> مراقب فقط. يجب تعزيز العدد لتغطية المراكز الحرجة يوم الاقتراع.</span></li>
                     </ul>
                 </div>`;
-            }, 1800);
+            }, 1500);
         }
     </script>
 </body>
